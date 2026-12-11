@@ -526,7 +526,7 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
 .lanyard-wrapper{position:relative;z-index:1;width:582px;min-width:582px;flex-shrink:0;padding:0 16px 36px;transform-origin:top center}
 .lanyard-swing{display:flex;flex-direction:column;align-items:center;width:100%;transform-origin:top center;animation:swing 3.5s ease-in-out infinite alternate}
 @keyframes swing{0%{transform:rotate(-.8deg)}100%{transform:rotate(.8deg)}}
-.lanyard-strap{position:relative;z-index:20;width:56px;height:100px;background:var(--strap-color);border-left:3.5px solid var(--strap-border);border-right:3.5px solid var(--strap-border);display:flex;justify-content:space-between;padding:0 5px}
+.lanyard-strap{position:relative;z-index:20;width:56px;height:165px;background:var(--strap-color);border-left:3.5px solid var(--strap-border);border-right:3.5px solid var(--strap-border);display:flex;justify-content:space-between;padding:0 5px}
 .strap-stitching{width:2px;height:100%;border-left:2px dashed rgba(255,255,255,.28)}
 .strap-end-crimp{position:absolute;bottom:-4px;left:-2px;right:-2px;height:12px;background:linear-gradient(180deg,#e2e8f0,#94a3b8,#64748b);border:2.5px solid var(--strap-border);border-radius:3px}
 .badge-holder{position:relative;z-index:5;width:100%;max-width:550px;background:var(--holder-bg);border:4.5px solid var(--holder-border);border-radius:32px;padding:20px 20px 24px;box-shadow:0 18px 45px var(--badge-glow),0 5px 0 var(--holder-inner-border);margin-top:14px;transition:transform .2s ease}
