@@ -1006,32 +1006,44 @@ body {
   width: 100%;
 }
 
-/* Compact 2-row mode (5-8 links): smaller icons stacked in 2 rows without stretching card */
+/* Compact 2-row mode (5-8 links): 1:1 smaller squares stacked in 2 rows (4x2) */
 .social-icon-cards.is-compact {
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
+  grid-template-columns: repeat(4, 42px);
+  gap: 7px;
+  justify-content: start;
+}
+
+.id-body.no-photo .social-icon-cards.is-compact {
+  justify-content: center;
 }
 
 .social-icon-cards.is-compact .social-card {
-  aspect-ratio: auto;
-  height: 36px;
-  font-size: 1.08rem;
-  border-radius: 9px;
+  width: 42px;
+  height: 42px;
+  aspect-ratio: 1 / 1;
+  font-size: 1.15rem;
+  border-radius: 10px;
   border-width: 2px;
   box-shadow: 1.5px 2px 0 var(--card-border);
 }
 
-/* Ultra-compact 2-row mode (9-12 links): 6 columns x 2 rows */
+/* Ultra-compact 2-row mode (9-12 links): 1:1 squares in 2 rows (6x2) */
 .social-icon-cards.is-ultra-compact {
-  grid-template-columns: repeat(6, 1fr);
-  gap: 5px;
+  grid-template-columns: repeat(6, 38px);
+  gap: 6px;
+  justify-content: start;
+}
+
+.id-body.no-photo .social-icon-cards.is-ultra-compact {
+  justify-content: center;
 }
 
 .social-icon-cards.is-ultra-compact .social-card {
-  aspect-ratio: auto;
-  height: 34px;
-  font-size: 0.95rem;
-  border-radius: 8px;
+  width: 38px;
+  height: 38px;
+  aspect-ratio: 1 / 1;
+  font-size: 1rem;
+  border-radius: 9px;
   border-width: 2px;
   box-shadow: 1.5px 2px 0 var(--card-border);
 }
