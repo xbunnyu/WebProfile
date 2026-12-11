@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BadgeCard Builder — สร้างบัตรโปรไฟล์สายคล้องคอของคุณเอง</title>
+  <meta name="description" content="สร้างเว็บโปรไฟล์สไตล์ Lanyard ID Badge พร้อมลิงก์โซเชียล ปรับแต่งสี ใส่รูป และแชร์ลิงก์ได้ทันที">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Rubik:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="builder.css">
+</head>
+
+<body>
+  <!-- Top App Navbar -->
+  <header class="app-navbar">
+    <div class="nav-brand">
+      <div class="nav-logo-icon"><i class="fa-solid fa-id-badge"></i></div>
+      <div>
+        <div class="nav-title">BadgeCard <span>Builder</span></div>
+        <div class="nav-subtitle">สร้างเว็บโปรไฟล์สไตล์บัตรพนักงาน</div>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <button id="previewThemeBtn" class="nav-btn btn-ghost" title="สลับโหมดมืด/สว่างของการ์ด">
+        <i class="fa-solid fa-moon"></i>
+        <span class="hide-sm">โหมดการ์ด</span>
+      </button>
+      <button id="shareLinkBtn" class="nav-btn btn-secondary" title="สร้างลิงก์แชร์">
+        <i class="fa-solid fa-link"></i>
+        <span>คัดลอกลิงก์แชร์</span>
+      </button>
+      <button id="exportHtmlBtn" class="nav-btn btn-primary" title="ดาวน์โหลดไฟล์เว็บ HTML">
+        <i class="fa-solid fa-download"></i>
+        <span>Export HTML</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace: Split Editor + Live Preview -->
+  <div class="workspace">
+    <!-- Left Panel: Controls / Editor -->
+    <aside class="editor-panel">
+      <!-- Platform Auth Preview Banner (Ready for Google OAuth + Supabase) -->
+      <div class="auth-banner">
+        <div class="auth-banner-info">
+          <i class="fa-brands fa-google"></i>
+          <div>
+            <strong>โหมดทดสอบ (Local Draft)</strong>
+            <span>ข้อมูลบันทึกในเครื่องอัตโนมัติ พร้อมเชื่อม Google Login + Supabase</span>
+          </div>
+        </div>
+        <button id="resetDraftBtn" class="mini-reset-btn" title="รีเซ็ตค่าเริ่มต้น">
+          <i class="fa-solid fa-rotate-left"></i>
+        </button>
+      </div>
+
+      <!-- Section 1: Basic Info -->
+      <section class="editor-section">
+        <h2 class="section-title"><i class="fa-solid fa-user-pen"></i> ข้อมูลบนบัตร</h2>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputName">ชื่อหลักบนบัตร</label>
+            <input type="text" id="inputName" placeholder="เช่น NORASET H." maxlength="28">
+          </div>
+          <div class="form-group">
+            <label for="inputSubName">ชื่อเล่น / Handle</label>
+            <input type="text" id="inputSubName" placeholder="เช่น Amplai หรือ @name" maxlength="28">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputRole">แถบตำแหน่ง / Tag</label>
+            <input type="text" id="inputRole" placeholder="เช่น CREATOR • DESIGNER" maxlength="32">
+          </div>
+          <div class="form-group">
+            <label for="inputDeptBadge">ป้ายมุมขวาบน</label>
+            <input type="text" id="inputDeptBadge" placeholder="เช่น ID-2026" maxlength="18">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="inputHeaderTitle">ชื่อหัวบัตร</label>
+            <input type="text" id="inputHeaderTitle" placeholder="Profile Card" maxlength="20">
+          </div>
+          <div class="form-group">
+            <label for="inputBarcodeText">รหัสใต้บาร์โค้ด</label>
+            <input type="text" id="inputBarcodeText" placeholder="200411097027959291" maxlength="24">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Photo Settings -->
+      <section class="editor-section">
+        <div class="section-header-row">
+          <h2 class="section-title"><i class="fa-solid fa-image"></i> รูปโปรไฟล์</h2>
+          <label class="toggle-switch">
+            <input type="checkbox" id="toggleShowPhoto" checked>
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">แสดงรูป</span>
+          </label>
+        </div>
+
+        <div id="photoControlsWrap" class="photo-controls">
+          <div class="photo-upload-row">
+            <label for="inputPhotoFile" class="upload-btn">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>อัปโหลดรูปจากเครื่อง</span>
+              <input type="file" id="inputPhotoFile" accept="image/*" hidden>
+            </label>
+            <button id="clearPhotoBtn" class="clear-photo-btn" type="button" title="ลบรูป">
+              <i class="fa-solid fa-trash-can"></i>
+            </button>
+          </div>
+          <div class="form-group" style="margin-top: 8px;">
+            <label for="inputPhotoUrl">หรือวางลิงก์รูปภาพ (URL สำหรับแชร์ลิงก์สั้น)</label>
+            <input type="url" id="inputPhotoUrl" placeholder="https://example.com/avatar.jpg">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Theme & Colors -->
+      <section class="editor-section">
+        <h2 class="section-title"><i class="fa-solid fa-palette"></i> สีกรอบและหัวบัตร</h2>
+
+        <div class="color-picker-block">
+          <label>สีกรอบซองบัตร (Holder)</label>
+          <div class="swatch-row" id="holderSwatches">
+            <button type="button" class="swatch active" data-color="#e6502c" style="background:#e6502c" title="ส้มแดง"></button>
+            <button type="button" class="swatch" data-color="#76638b" style="background:#76638b" title="ม่วงพาสเทล"></button>
+            <button type="button" class="swatch" data-color="#0284c7" style="background:#0284c7" title="ฟ้าน้ำทะเล"></button>
+            <button type="button" class="swatch" data-color="#16a34a" style="background:#16a34a" title="เขียวสดใส"></button>
+            <button type="button" class="swatch" data-color="#e11d48" style="background:#e11d48" title="ชมพูแดง"></button>
+            <button type="button" class="swatch" data-color="#27272a" style="background:#27272a" title="ดำคลาสสิก"></button>
+            <input type="color" id="inputHolderColor" value="#e6502c" class="custom-color-input" title="เลือกสีเอง">
+          </div>
+        </div>
+
+        <div class="color-picker-block" style="margin-top: 12px;">
+          <label>สีแถบหัวบัตร (Header)</label>
+          <div class="swatch-row" id="headerSwatches">
+            <button type="button" class="swatch active" data-color="#76638b" style="background:#76638b" title="ม่วง"></button>
+            <button type="button" class="swatch" data-color="#1e293b" style="background:#1e293b" title="กรมท่า"></button>
+            <button type="button" class="swatch" data-color="#0f766e" style="background:#0f766e" title="เขียวเทอร์ควอยซ์"></button>
+            <button type="button" class="swatch" data-color="#be123c" style="background:#be123c" title="แดงไวน์"></button>
+            <button type="button" class="swatch" data-color="#d97706" style="background:#d97706" title="ส้มทอง"></button>
+            <input type="color" id="inputHeaderColor" value="#76638b" class="custom-color-input" title="เลือกสีเอง">
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Social Links -->
+      <section class="editor-section">
+        <div class="section-header-row">
+          <h2 class="section-title"><i class="fa-solid fa-share-nodes"></i> ลิงก์โซเชียล</h2>
+          <button type="button" id="addSocialBtn" class="add-social-btn">
+            <i class="fa-solid fa-plus"></i> เพิ่มลิงก์
+          </button>
+        </div>
+
+        <div id="socialLinksList" class="social-links-list">
+          <!-- Populated dynamically by builder.js -->
+        </div>
+      </section>
+
+      <!-- Section 5: Share & Open Preview -->
+      <section class="editor-section share-footer-section">
+        <button id="openStandaloneBtn" class="full-action-btn" type="button">
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>เปิดดูหน้าเว็บเต็มจอ (Live View)</span>
+        </button>
+      </section>
+    </aside>
+
+    <!-- Right Panel: Live Interactive Lanyard Preview -->
+    <main class="preview-stage" id="previewStage" data-theme="light">
+      <div class="bg-pattern"></div>
+
+      <div class="preview-toolbar">
+        <span class="live-pill"><span class="live-dot"></span> Live Preview</span>
+        <div class="viewport-switcher">
+          <button type="button" class="vp-btn active" data-vp="desktop" title="มุมมองคอมพิวเตอร์">
+            <i class="fa-solid fa-desktop"></i>
+          </button>
+          <button type="button" class="vp-btn" data-vp="mobile" title="มุมมองมือถือ">
+            <i class="fa-solid fa-mobile-screen"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Simulated Viewport Frame -->
+      <div class="preview-viewport" id="previewViewport">
+        <div class="lanyard-wrapper" id="lanyardWrapper">
+          <!-- Lanyard Strap -->
+          <div class="lanyard-strap" aria-hidden="true">
+            <div class="strap-stitching left"></div>
+            <div class="strap-stitching right"></div>
+            <div class="strap-end-crimp"></div>
+          </div>
+
+          <!-- ID Badge Holder -->
+          <div class="badge-holder" id="badgeHolder">
+            <div class="capsule-connector" aria-hidden="true">
+              <div class="capsule-ring"></div>
+              <div class="capsule-body"></div>
+            </div>
+
+            <div class="holder-slots">
+              <span class="slot slot-left"></span>
+              <span class="slot slot-center"></span>
+              <span class="slot slot-right"></span>
+            </div>
+
+            <!-- The ID Card -->
+            <div class="id-card" id="previewCard">
+              <div class="id-header" id="previewHeader">
+                <div class="id-logo-wrap">
+                  <span class="id-mascot-icon"><i class="fa-solid fa-id-badge"></i></span>
+                  <span class="id-logo-text" id="previewHeaderTitle">Profile Card</span>
+                </div>
+                <div class="id-dept-badge" id="previewDeptBadge">ID-2026</div>
+              </div>
+
+              <div class="id-body" id="previewBody">
+                <!-- Left Column: Photo -->
+                <div class="id-photo-col" id="previewPhotoCol">
+                  <div class="photo-frame" id="previewPhotoFrame">
+                    <img id="previewPhotoImg" src="" alt="Profile Photo" class="id-avatar-img" style="display:none;">
+                    <div id="previewPhotoPlaceholder" class="photo-placeholder">
+                      <i class="fa-solid fa-user"></i>
+                    </div>
+                  </div>
+                  <button type="button" class="photo-copy-btn" id="previewCopyBtn" title="คัดลอกลิงก์โปรไฟล์">
+                    <i class="fa-regular fa-copy"></i>
+                  </button>
+                </div>
+
+                <!-- Right Column: Info -->
+                <div class="id-info-col">
+                  <div class="id-name-box">
+                    <h1 class="id-name" id="previewName">YOUR NAME</h1>
+                    <div class="id-thai-name" id="previewSubName">@username</div>
+                  </div>
+
+                  <div class="id-role-badge" id="previewRole">CREATOR • PROFILE</div>
+
+                  <div class="dashed-divider"></div>
+
+                  <div class="social-icon-cards" id="previewSocialGrid">
+                    <!-- Dynamic Social Buttons -->
+                  </div>
+
+                  <div class="barcode-wrapper" id="previewBarcodeWrap">
+                    <div class="barcode-lines">
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span><span></span>
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                    <div class="barcode-info" id="previewBarcodeText">202600000001</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-check-circle"></i>
+    <span id="toastMsg">ดำเนินการเรียบร้อย!</span>
+  </div>
+
+  <script src="builder.js"></script>
+</body>
+
+</html>
