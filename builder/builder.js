@@ -567,11 +567,9 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
 .id-body.no-photo .id-role-badge{align-self:center}
 .dashed-divider{border-top:2.5px dashed var(--dashed-line);margin:14px 0;width:100%}
 .social-icon-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
-.social-icon-cards.is-compact{grid-template-columns:repeat(4,42px);gap:7px;justify-content:start}
-.id-body.no-photo .social-icon-cards.is-compact{justify-content:center}
+.social-icon-cards.is-compact{grid-template-columns:repeat(4,42px);justify-content:space-between;row-gap:8px;column-gap:0;width:100%}
 .social-icon-cards.is-compact .social-card{width:42px;height:42px;aspect-ratio:1/1;font-size:1.15rem;border-radius:10px;border-width:2px;box-shadow:1.5px 2px 0 var(--card-border)}
-.social-icon-cards.is-ultra-compact{grid-template-columns:repeat(6,38px);gap:6px;justify-content:start}
-.id-body.no-photo .social-icon-cards.is-ultra-compact{justify-content:center}
+.social-icon-cards.is-ultra-compact{grid-template-columns:repeat(6,38px);justify-content:space-between;row-gap:7px;column-gap:0;width:100%}
 .social-icon-cards.is-ultra-compact .social-card{width:38px;height:38px;aspect-ratio:1/1;font-size:1rem;border-radius:9px;border-width:2px;box-shadow:1.5px 2px 0 var(--card-border)}
 .id-info-col.has-compact-socials .dashed-divider{margin:9px 0}
 .id-body.no-photo .social-icon-cards{max-width:310px}

@@ -1006,15 +1006,13 @@ body {
   width: 100%;
 }
 
-/* Compact 2-row mode (5-8 links): 1:1 smaller squares stacked in 2 rows (4x2) */
+/* Compact 2-row mode (5-8 links): 4 columns of 1:1 squares spread evenly edge-to-edge */
 .social-icon-cards.is-compact {
   grid-template-columns: repeat(4, 42px);
-  gap: 7px;
-  justify-content: start;
-}
-
-.id-body.no-photo .social-icon-cards.is-compact {
-  justify-content: center;
+  justify-content: space-between;
+  row-gap: 8px;
+  column-gap: 0;
+  width: 100%;
 }
 
 .social-icon-cards.is-compact .social-card {
@@ -1027,15 +1025,13 @@ body {
   box-shadow: 1.5px 2px 0 var(--card-border);
 }
 
-/* Ultra-compact 2-row mode (9-12 links): 1:1 squares in 2 rows (6x2) */
+/* Ultra-compact 2-row mode (9-12 links): 6 columns of 1:1 squares spread evenly edge-to-edge */
 .social-icon-cards.is-ultra-compact {
   grid-template-columns: repeat(6, 38px);
-  gap: 6px;
-  justify-content: start;
-}
-
-.id-body.no-photo .social-icon-cards.is-ultra-compact {
-  justify-content: center;
+  justify-content: space-between;
+  row-gap: 7px;
+  column-gap: 0;
+  width: 100%;
 }
 
 .social-icon-cards.is-ultra-compact .social-card {
