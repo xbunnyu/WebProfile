@@ -10,13 +10,16 @@
 const STORAGE_KEY = 'badgecard_builder_draft_v1';
 
 const SOCIAL_PLATFORMS = {
-  ig:     { label: 'Instagram', icon: 'fa-brands fa-instagram',  cls: 'card-ig',     placeholder: 'https://instagram.com/username' },
-  tiktok: { label: 'TikTok',    icon: 'fa-brands fa-tiktok',     cls: 'card-tiktok', placeholder: 'https://tiktok.com/@username' },
-  fb:     { label: 'Facebook',  icon: 'fa-brands fa-facebook-f', cls: 'card-fb',     placeholder: 'https://facebook.com/username' },
-  line:   { label: 'LINE',      icon: 'fa-brands fa-line',       cls: 'card-line',   placeholder: 'https://line.me/ti/p/...' },
-  x:      { label: 'X / Twitter', icon: 'fa-brands fa-x-twitter', cls: 'card-x',     placeholder: 'https://x.com/username' },
-  yt:     { label: 'YouTube',   icon: 'fa-brands fa-youtube',    cls: 'card-yt',     placeholder: 'https://youtube.com/@channel' },
-  web:    { label: 'Website',   icon: 'fa-solid fa-globe',       cls: 'card-web',    placeholder: 'https://yourwebsite.com' },
+  ig:      { label: 'Instagram',   icon: 'fa-brands fa-instagram',  cls: 'card-ig',      placeholder: 'https://instagram.com/username' },
+  tiktok:  { label: 'TikTok',      icon: 'fa-brands fa-tiktok',     cls: 'card-tiktok',  placeholder: 'https://tiktok.com/@username' },
+  fb:      { label: 'Facebook',    icon: 'fa-brands fa-facebook-f', cls: 'card-fb',      placeholder: 'https://facebook.com/username' },
+  line:    { label: 'LINE',        icon: 'fa-brands fa-line',       cls: 'card-line',    placeholder: 'https://line.me/ti/p/...' },
+  x:       { label: 'X / Twitter', icon: 'fa-brands fa-x-twitter',  cls: 'card-x',       placeholder: 'https://x.com/username' },
+  yt:      { label: 'YouTube',     icon: 'fa-brands fa-youtube',    cls: 'card-yt',      placeholder: 'https://youtube.com/@channel' },
+  threads: { label: 'Threads',     icon: 'fa-brands fa-threads',    cls: 'card-threads', placeholder: 'https://threads.net/@username' },
+  github:  { label: 'GitHub',      icon: 'fa-brands fa-github',     cls: 'card-github',  placeholder: 'https://github.com/username' },
+  mail:    { label: 'Email',       icon: 'fa-solid fa-envelope',    cls: 'card-mail',    placeholder: 'mailto:you@example.com' },
+  web:     { label: 'Website',     icon: 'fa-solid fa-globe',       cls: 'card-web',     placeholder: 'https://yourwebsite.com' },
 };
 
 const DEFAULT_STATE = {
@@ -253,9 +256,14 @@ document.addEventListener('DOMContentLoaded', () => {
       previewPhotoPlaceholder.style.display = 'flex';
     }
 
-    // Social grid (locked 4-column proportion so buttons never stretch)
-    const validSocials = state.socials.filter((s) => SOCIAL_PLATFORMS[s.platform]).slice(0, 4);
-    previewSocialGrid.style.gridTemplateColumns = 'repeat(4, 1fr)';
+    // Social grid: 1-4 normal, 5-8 compact 2 rows (4x2), 9-12 ultra-compact 2 rows (6x2)
+    const validSocials = state.socials.filter((s) => SOCIAL_PLATFORMS[s.platform]).slice(0, 12);
+    const isUltra = validSocials.length > 8;
+    const isCompact = validSocials.length > 4 && !isUltra;
+    previewSocialGrid.classList.toggle('is-compact', isCompact);
+    previewSocialGrid.classList.toggle('is-ultra-compact', isUltra);
+    previewSocialGrid.parentElement.classList.toggle('has-compact-socials', validSocials.length > 4);
+    previewSocialGrid.style.gridTemplateColumns = '';
     previewSocialGrid.innerHTML = '';
 
     validSocials.forEach((s) => {
@@ -376,10 +384,10 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPreview();
   });
 
-  // Add social link (max 4 to keep locked card proportions)
+  // Add social link (up to 12, auto-shrinks into stacked rows after 4)
   addSocialBtn.addEventListener('click', () => {
-    if (state.socials.length >= 4) {
-      showToast('แสดงได้สูงสุด 4 ช่องทาง เพื่อคงสัดส่วนการ์ดครับ');
+    if (state.socials.length >= 12) {
+      showToast('เพิ่มได้สูงสุด 12 ช่องทางครับ');
       return;
     }
     state.socials.push({ platform: 'web', url: '' });
@@ -451,7 +459,7 @@ document.addEventListener('DOMContentLoaded', () => {
       holderColor: state.holderColor,
       headerColor: state.headerColor,
       theme: state.theme,
-      socials: state.socials.filter((s) => s.url).slice(0, 4),
+      socials: state.socials.filter((s) => s.url).slice(0, 12),
     };
     const encoded = encodeConfig(sharePayload);
     const base = new URL('view.html', window.location.href).href;
@@ -499,9 +507,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const holderBorder = darkenHex(cfg.holderColor, 48);
     const holderInner = darkenHex(cfg.holderColor, 30);
     const imgSrc = cfg.photoData || cfg.photoUrl || '';
-    const socialsHtml = cfg.socials
-      .filter((s) => SOCIAL_PLATFORMS[s.platform])
-      .slice(0, 4)
+    const validList = cfg.socials.filter((s) => SOCIAL_PLATFORMS[s.platform]).slice(0, 12);
+    const socialModeClass = validList.length > 8 ? 'is-ultra-compact' : (validList.length > 4 ? 'is-compact' : '');
+    const infoCompactClass = validList.length > 4 ? 'has-compact-socials' : '';
+    const socialsHtml = validList
       .map((s) => {
         const info = SOCIAL_PLATFORMS[s.platform];
         return `<a href="${escapeHtml(s.url || '#')}" target="_blank" rel="noopener noreferrer" class="social-card ${info.cls}" title="${info.label}" aria-label="${info.label}"><i class="${info.icon}"></i></a>`;
@@ -558,10 +567,15 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
 .id-body.no-photo .id-role-badge{align-self:center}
 .dashed-divider{border-top:2.5px dashed var(--dashed-line);margin:14px 0;width:100%}
 .social-icon-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.social-icon-cards.is-compact{grid-template-columns:repeat(4,1fr);gap:6px}
+.social-icon-cards.is-compact .social-card{aspect-ratio:auto;height:36px;font-size:1.08rem;border-radius:9px;border-width:2px;box-shadow:1.5px 2px 0 var(--card-border)}
+.social-icon-cards.is-ultra-compact{grid-template-columns:repeat(6,1fr);gap:5px}
+.social-icon-cards.is-ultra-compact .social-card{aspect-ratio:auto;height:34px;font-size:.95rem;border-radius:8px;border-width:2px;box-shadow:1.5px 2px 0 var(--card-border)}
+.id-info-col.has-compact-socials .dashed-divider{margin:9px 0}
 .id-body.no-photo .social-icon-cards{max-width:310px}
 .social-card{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:14px;border:2.5px solid var(--card-border);background:var(--card-bg);color:var(--text-dark);font-size:1.65rem;text-decoration:none;box-shadow:2px 3px 0 var(--card-border);transition:.18s}
 .social-card:hover{transform:translate(-2px,-2px);box-shadow:4px 5px 0 var(--card-border);color:#fff}
-.card-ig:hover{background:linear-gradient(135deg,#f09433,#dc2743,#bc1888)}.card-tiktok:hover{background:#000}.card-fb:hover{background:#1877f2}.card-line:hover{background:#06c755}.card-x:hover{background:#0f1419}.card-yt:hover{background:#f00}.card-web:hover{background:#6366f1}
+.card-ig:hover{background:linear-gradient(135deg,#f09433,#dc2743,#bc1888)}.card-tiktok:hover{background:#000}.card-fb:hover{background:#1877f2}.card-line:hover{background:#06c755}.card-x:hover{background:#0f1419}.card-yt:hover{background:#f00}.card-threads:hover{background:#111}.card-github:hover{background:#24292f}.card-mail:hover{background:#ea4335}.card-web:hover{background:#6366f1}
 </style>
 </head>
 <body>
@@ -581,11 +595,11 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
       </div>
       <div class="id-body ${cfg.showPhoto ? '' : 'no-photo'}">
         ${cfg.showPhoto ? `<div class="id-photo-col"><div class="photo-frame">${imgSrc ? `<img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(cfg.name)}" class="id-avatar-img">` : `<i class="fa-solid fa-user" style="font-size:3rem;color:#94a3b8"></i>`}</div></div>` : ''}
-        <div class="id-info-col">
+        <div class="id-info-col ${infoCompactClass}">
           <div><h1 class="id-name">${escapeHtml(cfg.name)}</h1>${cfg.subName ? `<div class="id-thai-name">${escapeHtml(cfg.subName)}</div>` : ''}</div>
           ${cfg.role ? `<div class="id-role-badge">${escapeHtml(cfg.role)}</div>` : ''}
           <div class="dashed-divider"></div>
-          <div class="social-icon-cards">${socialsHtml}</div>
+          <div class="social-icon-cards ${socialModeClass}">${socialsHtml}</div>
         </div>
       </div>
     </div>

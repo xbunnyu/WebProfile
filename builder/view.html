@@ -201,6 +201,11 @@
     .dashed-divider { border-top: 2.5px dashed var(--dashed-line); margin: 14px 0; width: 100%; }
 
     .social-icon-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+    .social-icon-cards.is-compact { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .social-icon-cards.is-compact .social-card { aspect-ratio: auto; height: 36px; font-size: 1.08rem; border-radius: 9px; border-width: 2px; box-shadow: 1.5px 2px 0 var(--card-border); }
+    .social-icon-cards.is-ultra-compact { grid-template-columns: repeat(6, 1fr); gap: 5px; }
+    .social-icon-cards.is-ultra-compact .social-card { aspect-ratio: auto; height: 34px; font-size: 0.95rem; border-radius: 8px; border-width: 2px; box-shadow: 1.5px 2px 0 var(--card-border); }
+    .id-info-col.has-compact-socials .dashed-divider { margin: 9px 0; }
     .social-card { aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; border-radius: 14px; border: 2.5px solid var(--card-border); background: var(--card-bg); color: var(--text-dark); font-size: 1.65rem; text-decoration: none; box-shadow: 2px 3px 0 var(--card-border); transition: .18s; }
     .social-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 5px 0 var(--card-border); color: #fff; }
     .card-ig:hover { background: linear-gradient(135deg,#f09433,#dc2743,#bc1888); }
@@ -209,6 +214,9 @@
     .card-line:hover { background: #06c755; }
     .card-x:hover { background: #0f1419; }
     .card-yt:hover { background: #ff0000; }
+    .card-threads:hover { background: #111111; }
+    .card-github:hover { background: #24292f; }
+    .card-mail:hover { background: #ea4335; }
     .card-web:hover { background: #6366f1; }
 
     .create-own-pill {
@@ -309,13 +317,16 @@
 
   <script>
     const SOCIAL_PLATFORMS = {
-      ig:     { label: 'Instagram', icon: 'fa-brands fa-instagram',  cls: 'card-ig' },
-      tiktok: { label: 'TikTok',    icon: 'fa-brands fa-tiktok',     cls: 'card-tiktok' },
-      fb:     { label: 'Facebook',  icon: 'fa-brands fa-facebook-f', cls: 'card-fb' },
-      line:   { label: 'LINE',      icon: 'fa-brands fa-line',       cls: 'card-line' },
-      x:      { label: 'X',         icon: 'fa-brands fa-x-twitter',  cls: 'card-x' },
-      yt:     { label: 'YouTube',   icon: 'fa-brands fa-youtube',    cls: 'card-yt' },
-      web:    { label: 'Website',   icon: 'fa-solid fa-globe',       cls: 'card-web' },
+      ig:      { label: 'Instagram', icon: 'fa-brands fa-instagram',  cls: 'card-ig' },
+      tiktok:  { label: 'TikTok',    icon: 'fa-brands fa-tiktok',     cls: 'card-tiktok' },
+      fb:      { label: 'Facebook',  icon: 'fa-brands fa-facebook-f', cls: 'card-fb' },
+      line:    { label: 'LINE',      icon: 'fa-brands fa-line',       cls: 'card-line' },
+      x:       { label: 'X',         icon: 'fa-brands fa-x-twitter',  cls: 'card-x' },
+      yt:      { label: 'YouTube',   icon: 'fa-brands fa-youtube',    cls: 'card-yt' },
+      threads: { label: 'Threads',   icon: 'fa-brands fa-threads',    cls: 'card-threads' },
+      github:  { label: 'GitHub',    icon: 'fa-brands fa-github',     cls: 'card-github' },
+      mail:    { label: 'Email',     icon: 'fa-solid fa-envelope',    cls: 'card-mail' },
+      web:     { label: 'Website',   icon: 'fa-solid fa-globe',       cls: 'card-web' },
     };
 
     function decodeConfig(hashStr) {
@@ -395,8 +406,12 @@
     }
 
     const socialGrid = document.getElementById('viewSocials');
-    const socials = (cfg.socials || []).filter((s) => SOCIAL_PLATFORMS[s.platform]).slice(0, 4);
-    socialGrid.style.gridTemplateColumns = 'repeat(4, 1fr)';
+    const socials = (cfg.socials || []).filter((s) => SOCIAL_PLATFORMS[s.platform]).slice(0, 12);
+    const isUltra = socials.length > 8;
+    const isCompact = socials.length > 4 && !isUltra;
+    socialGrid.classList.toggle('is-compact', isCompact);
+    socialGrid.classList.toggle('is-ultra-compact', isUltra);
+    socialGrid.parentElement.classList.toggle('has-compact-socials', socials.length > 4);
     socials.forEach((s) => {
       const info = SOCIAL_PLATFORMS[s.platform];
       const a = document.createElement('a');

@@ -1006,6 +1006,40 @@ body {
   width: 100%;
 }
 
+/* Compact 2-row mode (5-8 links): smaller icons stacked in 2 rows without stretching card */
+.social-icon-cards.is-compact {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.social-icon-cards.is-compact .social-card {
+  aspect-ratio: auto;
+  height: 36px;
+  font-size: 1.08rem;
+  border-radius: 9px;
+  border-width: 2px;
+  box-shadow: 1.5px 2px 0 var(--card-border);
+}
+
+/* Ultra-compact 2-row mode (9-12 links): 6 columns x 2 rows */
+.social-icon-cards.is-ultra-compact {
+  grid-template-columns: repeat(6, 1fr);
+  gap: 5px;
+}
+
+.social-icon-cards.is-ultra-compact .social-card {
+  aspect-ratio: auto;
+  height: 34px;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  border-width: 2px;
+  box-shadow: 1.5px 2px 0 var(--card-border);
+}
+
+.id-info-col.has-compact-socials .dashed-divider {
+  margin: 9px 0;
+}
+
 .social-card {
   aspect-ratio: 1 / 1;
   display: flex;
@@ -1033,6 +1067,9 @@ body {
 .card-line:hover { background: var(--color-line); }
 .card-x:hover { background: var(--color-x); }
 .card-yt:hover { background: var(--color-yt); }
+.card-threads:hover { background: #111111; }
+.card-github:hover { background: #24292f; }
+.card-mail:hover { background: #ea4335; }
 .card-web:hover { background: var(--color-web); }
 
 /* Toast */
