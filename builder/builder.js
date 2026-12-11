@@ -25,7 +25,6 @@ const DEFAULT_STATE = {
   role: 'CREATOR • PROFILE',
   deptBadge: 'ID-2026',
   headerTitle: 'Profile Card',
-  barcodeText: '202600000001',
   showPhoto: true,
   photoData: '', // Base64 or URL
   photoUrl: '',
@@ -93,7 +92,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const inputRole = document.getElementById('inputRole');
   const inputDeptBadge = document.getElementById('inputDeptBadge');
   const inputHeaderTitle = document.getElementById('inputHeaderTitle');
-  const inputBarcodeText = document.getElementById('inputBarcodeText');
   const toggleShowPhoto = document.getElementById('toggleShowPhoto');
   const photoControlsWrap = document.getElementById('photoControlsWrap');
   const inputPhotoFile = document.getElementById('inputPhotoFile');
@@ -119,8 +117,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const previewSubName = document.getElementById('previewSubName');
   const previewRole = document.getElementById('previewRole');
   const previewSocialGrid = document.getElementById('previewSocialGrid');
-  const previewBarcodeWrap = document.getElementById('previewBarcodeWrap');
-  const previewBarcodeText = document.getElementById('previewBarcodeText');
 
   // Buttons
   const previewThemeBtn = document.getElementById('previewThemeBtn');
@@ -145,7 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
     inputRole.value = state.role;
     inputDeptBadge.value = state.deptBadge;
     inputHeaderTitle.value = state.headerTitle;
-    inputBarcodeText.value = state.barcodeText;
     toggleShowPhoto.checked = state.showPhoto;
     inputPhotoUrl.value = state.photoUrl || '';
     inputHolderColor.value = state.holderColor;
@@ -244,9 +239,6 @@ document.addEventListener('DOMContentLoaded', () => {
     previewRole.textContent = state.role || '';
     previewRole.style.display = state.role ? 'inline-block' : 'none';
 
-    previewBarcodeText.textContent = state.barcodeText || '';
-    previewBarcodeWrap.style.display = state.barcodeText ? 'flex' : 'none';
-
     // Photo mode
     previewBody.classList.toggle('no-photo', !state.showPhoto);
     const activeImgSrc = state.photoData || state.photoUrl;
@@ -259,10 +251,9 @@ document.addEventListener('DOMContentLoaded', () => {
       previewPhotoPlaceholder.style.display = 'flex';
     }
 
-    // Social grid
-    const validSocials = state.socials.filter((s) => SOCIAL_PLATFORMS[s.platform]);
-    const cols = Math.min(4, Math.max(1, validSocials.length));
-    previewSocialGrid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+    // Social grid (locked 4-column proportion so buttons never stretch)
+    const validSocials = state.socials.filter((s) => SOCIAL_PLATFORMS[s.platform]).slice(0, 4);
+    previewSocialGrid.style.gridTemplateColumns = 'repeat(4, 1fr)';
     previewSocialGrid.innerHTML = '';
 
     validSocials.forEach((s) => {
@@ -291,7 +282,6 @@ document.addEventListener('DOMContentLoaded', () => {
   bindText(inputRole, 'role');
   bindText(inputDeptBadge, 'deptBadge');
   bindText(inputHeaderTitle, 'headerTitle');
-  bindText(inputBarcodeText, 'barcodeText');
 
   toggleShowPhoto.addEventListener('change', () => {
     state.showPhoto = toggleShowPhoto.checked;
@@ -384,10 +374,10 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPreview();
   });
 
-  // Add social link
+  // Add social link (max 4 to keep locked card proportions)
   addSocialBtn.addEventListener('click', () => {
-    if (state.socials.length >= 8) {
-      showToast('เพิ่มได้สูงสุด 8 ช่องทางครับ');
+    if (state.socials.length >= 4) {
+      showToast('แสดงได้สูงสุด 4 ช่องทาง เพื่อคงสัดส่วนการ์ดครับ');
       return;
     }
     state.socials.push({ platform: 'web', url: '' });
@@ -435,13 +425,12 @@ document.addEventListener('DOMContentLoaded', () => {
       role: state.role,
       deptBadge: state.deptBadge,
       headerTitle: state.headerTitle,
-      barcodeText: state.barcodeText,
       showPhoto: state.showPhoto,
       photoUrl: state.photoUrl || '',
       holderColor: state.holderColor,
       headerColor: state.headerColor,
       theme: state.theme,
-      socials: state.socials.filter((s) => s.url),
+      socials: state.socials.filter((s) => s.url).slice(0, 4),
     };
     const encoded = encodeConfig(sharePayload);
     const base = new URL('view.html', window.location.href).href;
@@ -491,12 +480,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const imgSrc = cfg.photoData || cfg.photoUrl || '';
     const socialsHtml = cfg.socials
       .filter((s) => SOCIAL_PLATFORMS[s.platform])
+      .slice(0, 4)
       .map((s) => {
         const info = SOCIAL_PLATFORMS[s.platform];
         return `<a href="${escapeHtml(s.url || '#')}" target="_blank" rel="noopener noreferrer" class="social-card ${info.cls}" title="${info.label}" aria-label="${info.label}"><i class="${info.icon}"></i></a>`;
       })
       .join('\n');
-    const cols = Math.min(4, Math.max(1, cfg.socials.length));
 
     return `<!DOCTYPE html>
 <html lang="th" data-theme="${escapeHtml(cfg.theme)}">
@@ -520,7 +509,7 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
 .lanyard-strap{position:relative;z-index:20;width:56px;height:100px;background:var(--strap-color);border-left:3.5px solid var(--strap-border);border-right:3.5px solid var(--strap-border);display:flex;justify-content:space-between;padding:0 5px}
 .strap-stitching{width:2px;height:100%;border-left:2px dashed rgba(255,255,255,.28)}
 .strap-end-crimp{position:absolute;bottom:-4px;left:-2px;right:-2px;height:12px;background:linear-gradient(180deg,#e2e8f0,#94a3b8,#64748b);border:2.5px solid var(--strap-border);border-radius:3px}
-.badge-holder{position:relative;z-index:5;width:100%;max-width:560px;background:var(--holder-bg);border:4.5px solid var(--holder-border);border-radius:32px;padding:20px 20px 24px;box-shadow:0 18px 45px var(--badge-glow),0 5px 0 var(--holder-inner-border);margin-top:14px;transition:transform .2s ease}
+.badge-holder{position:relative;z-index:5;width:100%;max-width:550px;background:var(--holder-bg);border:4.5px solid var(--holder-border);border-radius:32px;padding:20px 20px 24px;box-shadow:0 18px 45px var(--badge-glow),0 5px 0 var(--holder-inner-border);margin-top:14px;transition:transform .2s ease}
 .capsule-connector{position:absolute;top:-24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:1}
 .capsule-ring{width:38px;height:21px;background:linear-gradient(180deg,#fff,#cbd5e1,#94a3b8);border:3.5px solid var(--holder-border);border-radius:12px}
 .capsule-body{width:17px;height:25px;background:linear-gradient(180deg,#f1f5f9,#cbd5e1,#64748b);border:3px solid var(--holder-border);border-radius:8px;margin-top:-6px}
@@ -533,28 +522,24 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
 .id-mascot-icon{width:34px;height:34px;background:#fff;color:var(--card-header);border-radius:50%;display:flex;align-items:center;justify-content:center}
 .id-logo-text{font-family:var(--font-badge);font-size:1.4rem;font-weight:800}
 .id-dept-badge{background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.4);font-family:var(--font-badge);font-size:.82rem;font-weight:700;padding:4px 10px;border-radius:6px}
-.id-body{display:flex;padding:18px;gap:18px}
-.id-body.no-photo{flex-direction:column;align-items:center;text-align:center;padding:24px 22px}
+.id-body{display:flex;padding:20px 20px 22px;gap:20px;min-height:252px;align-items:stretch}
+.id-body.no-photo{flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 24px;min-height:252px}
 .id-photo-col{display:flex;flex-direction:column;align-items:center;width:155px;flex-shrink:0}
 .photo-frame{width:100%;height:175px;background:#d8e2e4;border:3.5px solid var(--card-border);border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
 .id-avatar-img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.id-info-col{display:flex;flex-direction:column;flex-grow:1;justify-content:space-between;min-width:0;width:100%}
-.id-body.no-photo .id-info-col{align-items:center}
-.id-name{font-family:var(--font-badge);font-size:1.7rem;font-weight:900;line-height:1.15;word-break:break-word}
-.id-thai-name{font-size:.95rem;font-weight:600;color:var(--text-sub);margin-top:2px}
-.id-role-badge{display:inline-block;align-self:flex-start;background:#6c577a;color:#fff;font-family:var(--font-badge);font-size:.76rem;font-weight:700;padding:5px 10px;border-radius:6px;margin-top:6px}
+.id-info-col{display:flex;flex-direction:column;flex-grow:1;justify-content:space-between;min-width:0;width:100%;padding:2px 0}
+.id-body.no-photo .id-info-col{align-items:center;justify-content:center;gap:6px}
+.id-name{font-family:var(--font-badge);font-size:1.75rem;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.id-thai-name{font-size:.95rem;font-weight:600;color:var(--text-sub);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.id-role-badge{display:inline-block;align-self:flex-start;background:#6c577a;color:#fff;font-family:var(--font-badge);font-size:.78rem;font-weight:700;padding:5px 12px;border-radius:6px;margin-top:8px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .id-body.no-photo .id-role-badge{align-self:center}
-.dashed-divider{border-top:2.5px dashed var(--dashed-line);margin:12px 0;width:100%}
-.social-icon-cards{display:grid;grid-template-columns:repeat(${cols},1fr);gap:10px;margin-bottom:12px;width:100%}
-.id-body.no-photo .social-icon-cards{max-width:300px}
-.social-card{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:12px;border:2.5px solid var(--card-border);background:var(--card-bg);color:var(--text-dark);font-size:1.55rem;text-decoration:none;box-shadow:2px 2px 0 var(--card-border);transition:.18s}
-.social-card:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--card-border);color:#fff}
+.dashed-divider{border-top:2.5px dashed var(--dashed-line);margin:14px 0;width:100%}
+.social-icon-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
+.id-body.no-photo .social-icon-cards{max-width:310px}
+.social-card{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:14px;border:2.5px solid var(--card-border);background:var(--card-bg);color:var(--text-dark);font-size:1.65rem;text-decoration:none;box-shadow:2px 3px 0 var(--card-border);transition:.18s}
+.social-card:hover{transform:translate(-2px,-2px);box-shadow:4px 5px 0 var(--card-border);color:#fff}
 .card-ig:hover{background:linear-gradient(135deg,#f09433,#dc2743,#bc1888)}.card-tiktok:hover{background:#000}.card-fb:hover{background:#1877f2}.card-line:hover{background:#06c755}.card-x:hover{background:#0f1419}.card-yt:hover{background:#f00}.card-web:hover{background:#6366f1}
-.barcode-wrapper{width:100%;background:rgba(0,0,0,.04);border:2px dashed var(--dashed-line);border-radius:9px;padding:6px 12px 5px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.barcode-lines{display:flex;align-items:flex-end;justify-content:center;gap:2.5px;height:18px;width:100%}
-.barcode-lines span{display:inline-block;background:currentColor;width:2px;height:100%}.barcode-lines span:nth-child(2n){width:3px;height:80%}.barcode-lines span:nth-child(3n){width:1.5px;height:95%}.barcode-lines span:nth-child(4n){width:4px;height:100%}.barcode-lines span:nth-child(5n){width:1px;height:75%}
-.barcode-info{font-family:var(--font-badge);font-size:.72rem;font-weight:700;letter-spacing:.12em;color:var(--text-sub)}
-@media(max-width:480px){.badge-holder{padding:13px 11px 17px;border-radius:24px}.lanyard-strap{height:75px;width:46px}.id-body{padding:12px 10px 14px;gap:10px}.id-photo-col{width:105px}.photo-frame{height:132px}.id-name{font-size:1.25rem}.social-card{font-size:1.2rem}}
+@media(max-width:480px){.badge-holder{padding:13px 11px 17px;border-radius:24px}.lanyard-strap{height:75px;width:46px}.id-body,.id-body.no-photo{padding:12px 10px 14px;gap:10px;min-height:185px}.id-photo-col{width:105px}.photo-frame{height:122px}.id-name{font-size:1.25rem}.social-icon-cards{gap:6px}.social-card{font-size:1.2rem;border-radius:9px}}
 </style>
 </head>
 <body>
@@ -577,7 +562,6 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
           ${cfg.role ? `<div class="id-role-badge">${escapeHtml(cfg.role)}</div>` : ''}
           <div class="dashed-divider"></div>
           <div class="social-icon-cards">${socialsHtml}</div>
-          ${cfg.barcodeText ? `<div class="barcode-wrapper"><div class="barcode-lines">${'<span></span>'.repeat(28)}</div><div class="barcode-info">${escapeHtml(cfg.barcodeText)}</div></div>` : ''}
         </div>
       </div>
     </div>

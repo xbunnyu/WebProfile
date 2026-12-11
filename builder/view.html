@@ -159,27 +159,27 @@
     .id-logo-text { font-family: var(--font-badge); font-size: 1.45rem; font-weight: 800; }
     .id-dept-badge { background: rgba(255,255,255,.2); border: 1.5px solid rgba(255,255,255,.4); font-family: var(--font-badge); font-size: 0.82rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
 
-    .id-body { display: flex; padding: 18px; gap: 18px; }
-    .id-body.no-photo { flex-direction: column; align-items: center; text-align: center; padding: 24px 22px; }
+    .id-body { display: flex; padding: 20px 20px 22px; gap: 20px; min-height: 252px; align-items: stretch; }
+    .id-body.no-photo { flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 22px 24px; min-height: 252px; }
     .id-body.no-photo .id-photo-col { display: none; }
-    .id-body.no-photo .id-info-col { align-items: center; }
+    .id-body.no-photo .id-info-col { align-items: center; justify-content: center; gap: 6px; }
     .id-body.no-photo .id-role-badge { align-self: center; }
-    .id-body.no-photo .social-icon-cards { max-width: 300px; }
+    .id-body.no-photo .social-icon-cards { max-width: 310px; }
 
     .id-photo-col { display: flex; flex-direction: column; align-items: center; width: 155px; flex-shrink: 0; }
     .photo-frame { width: 100%; height: 175px; background: #d8e2e4; border: 3.5px solid var(--card-border); border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .id-avatar-img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
     .photo-copy-btn { margin-top: 10px; width: 38px; height: 34px; background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 10px; color: var(--text-dark); font-size: 1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 2px 2px 0 var(--card-border); }
 
-    .id-info-col { display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; min-width: 0; width: 100%; }
-    .id-name { font-family: var(--font-badge); font-size: 1.7rem; font-weight: 900; line-height: 1.15; word-break: break-word; }
-    .id-thai-name { font-size: 0.95rem; font-weight: 600; color: var(--text-sub); margin-top: 2px; }
-    .id-role-badge { display: inline-block; align-self: flex-start; background: #6c577a; color: #fff; font-family: var(--font-badge); font-size: 0.78rem; font-weight: 700; padding: 5px 10px; border-radius: 6px; margin-top: 6px; }
-    .dashed-divider { border-top: 2.5px dashed var(--dashed-line); margin: 12px 0; width: 100%; }
+    .id-info-col { display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; min-width: 0; width: 100%; padding: 2px 0; }
+    .id-name { font-family: var(--font-badge); font-size: 1.75rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .id-thai-name { font-size: 0.95rem; font-weight: 600; color: var(--text-sub); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .id-role-badge { display: inline-block; align-self: flex-start; background: #6c577a; color: #fff; font-family: var(--font-badge); font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 6px; margin-top: 8px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dashed-divider { border-top: 2.5px dashed var(--dashed-line); margin: 14px 0; width: 100%; }
 
-    .social-icon-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; width: 100%; }
-    .social-card { aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 2.5px solid var(--card-border); background: var(--card-bg); color: var(--text-dark); font-size: 1.6rem; text-decoration: none; box-shadow: 2px 2px 0 var(--card-border); transition: .18s; }
-    .social-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--card-border); color: #fff; }
+    .social-icon-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
+    .social-card { aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; border-radius: 14px; border: 2.5px solid var(--card-border); background: var(--card-bg); color: var(--text-dark); font-size: 1.65rem; text-decoration: none; box-shadow: 2px 3px 0 var(--card-border); transition: .18s; }
+    .social-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 5px 0 var(--card-border); color: #fff; }
     .card-ig:hover { background: linear-gradient(135deg,#f09433,#dc2743,#bc1888); }
     .card-tiktok:hover { background: #000; }
     .card-fb:hover { background: #1877f2; }
@@ -187,16 +187,6 @@
     .card-x:hover { background: #0f1419; }
     .card-yt:hover { background: #ff0000; }
     .card-web:hover { background: #6366f1; }
-
-    .barcode-wrapper { width: 100%; background: rgba(0,0,0,.04); border: 2px dashed var(--dashed-line); border-radius: 9px; padding: 6px 12px 5px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    [data-theme="dark"] .barcode-wrapper { background: rgba(255,255,255,.04); }
-    .barcode-lines { display: flex; align-items: flex-end; justify-content: center; gap: 2.5px; height: 18px; width: 100%; }
-    .barcode-lines span { display: inline-block; background: currentColor; width: 2px; height: 100%; }
-    .barcode-lines span:nth-child(2n) { width: 3px; height: 80%; }
-    .barcode-lines span:nth-child(3n) { width: 1.5px; height: 95%; }
-    .barcode-lines span:nth-child(4n) { width: 4px; height: 100%; }
-    .barcode-lines span:nth-child(5n) { width: 1px; height: 75%; }
-    .barcode-info { font-family: var(--font-badge); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; color: var(--text-sub); }
 
     .create-own-pill {
       position: relative;
@@ -225,13 +215,13 @@
     @media (max-width: 480px) {
       .lanyard-strap { height: 75px; width: 46px; }
       .badge-holder { padding: 13px 11px 17px; border-radius: 24px; border-width: 3.5px; }
-      .id-body { padding: 12px 10px 14px; gap: 10px; }
+      .id-body, .id-body.no-photo { padding: 12px 10px 14px; gap: 10px; min-height: 185px; }
       .id-photo-col { width: 105px; }
-      .photo-frame { height: 132px; }
+      .photo-frame { height: 122px; }
       .id-name { font-size: 1.25rem; }
       .id-logo-text { font-size: 1.15rem; }
-      .social-card { font-size: 1.2rem; border-radius: 8px; }
-      .barcode-info { font-size: 0.6rem; }
+      .social-icon-cards { gap: 6px; }
+      .social-card { font-size: 1.2rem; border-radius: 9px; }
     }
   </style>
 </head>
@@ -287,10 +277,6 @@
             <div class="id-role-badge" id="viewRole"></div>
             <div class="dashed-divider"></div>
             <div class="social-icon-cards" id="viewSocials"></div>
-            <div class="barcode-wrapper" id="viewBarcodeWrap">
-              <div class="barcode-lines" id="viewBarcodeLines"></div>
-              <div class="barcode-info" id="viewBarcodeText"></div>
-            </div>
           </div>
         </div>
       </div>
@@ -346,7 +332,6 @@
       role: 'CREATOR • PROFILE',
       deptBadge: 'ID-2026',
       headerTitle: 'Profile Card',
-      barcodeText: '202600000001',
       showPhoto: false,
       holderColor: '#e6502c',
       headerColor: '#76638b',
@@ -393,8 +378,8 @@
     }
 
     const socialGrid = document.getElementById('viewSocials');
-    const socials = (cfg.socials || []).filter((s) => SOCIAL_PLATFORMS[s.platform]);
-    socialGrid.style.gridTemplateColumns = `repeat(${Math.min(4, Math.max(1, socials.length))}, 1fr)`;
+    const socials = (cfg.socials || []).filter((s) => SOCIAL_PLATFORMS[s.platform]).slice(0, 4);
+    socialGrid.style.gridTemplateColumns = 'repeat(4, 1fr)';
     socials.forEach((s) => {
       const info = SOCIAL_PLATFORMS[s.platform];
       const a = document.createElement('a');
@@ -406,14 +391,6 @@
       a.innerHTML = `<i class="${info.icon}"></i>`;
       socialGrid.appendChild(a);
     });
-
-    const bcWrap = document.getElementById('viewBarcodeWrap');
-    if (cfg.barcodeText) {
-      document.getElementById('viewBarcodeLines').innerHTML = '<span></span>'.repeat(28);
-      document.getElementById('viewBarcodeText').textContent = cfg.barcodeText;
-    } else {
-      bcWrap.style.display = 'none';
-    }
 
     // Interactions
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
