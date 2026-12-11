@@ -398,11 +398,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // Proportional PC-to-Mobile Scaling (exact same aspect ratio on every screen)
   const DESIGN_WIDTH = 582;
   function updatePreviewScale() {
-    if (!previewViewport || !lanyardWrapper || !lanyardScaleBox) return;
+    if (!previewViewport || !lanyardWrapper) return;
     const availW = previewViewport.clientWidth;
     const scale = availW < DESIGN_WIDTH ? Math.max(0.42, availW / DESIGN_WIDTH) : 1;
     lanyardWrapper.style.transform = `scale(${scale})`;
-    lanyardScaleBox.style.height = `${Math.ceil(lanyardWrapper.offsetHeight * scale)}px`;
   }
 
   if (typeof ResizeObserver !== 'undefined') {
@@ -519,17 +518,17 @@ document.addEventListener('DOMContentLoaded', () => {
 :root{--font-prompt:'Prompt',sans-serif;--font-badge:'Rubik','Prompt',sans-serif;--bg-canvas:#f0f1ec;--strap-color:#383042;--strap-border:#1c1722;--holder-bg:${escapeHtml(cfg.holderColor)};--holder-border:${holderBorder};--holder-inner-border:${holderInner};--slot-bg:#210603;--card-bg:#fff;--card-header:${escapeHtml(cfg.headerColor)};--card-header-text:#fff;--card-border:#3d3448;--text-dark:#37333d;--text-sub:#7b7584;--dashed-line:#9c92a6;--badge-glow:rgba(0,0,0,.18)}
 [data-theme="dark"]{--bg-canvas:#181922;--strap-color:#25202c;--strap-border:#130f17;--card-bg:#272834;--card-border:#1a1722;--text-dark:#f0f0f5;--text-sub:#9e9cb0;--dashed-line:#5a5468;--badge-glow:rgba(0,0,0,.5)}
 *{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:hidden;width:100%}
-body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text-dark);min-height:100dvh;display:flex;flex-direction:column;align-items:center;transition:background .35s,color .35s;perspective:1200px}
+body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text-dark);height:100dvh;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .35s,color .35s;perspective:1200px}
 .bg-pattern{position:fixed;inset:0;opacity:.12;pointer-events:none;background-image:radial-gradient(var(--text-sub) 1.5px,transparent 1.5px),radial-gradient(var(--text-sub) 1.5px,transparent 1.5px);background-size:32px 32px;background-position:0 0,16px 16px}
 .floating-theme-btn{position:fixed;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:2px solid var(--holder-border);background:var(--card-bg);color:var(--text-dark);cursor:pointer;font-size:1.1rem;z-index:50;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px var(--badge-glow)}
-.lanyard-scale-box{width:100%;display:flex;justify-content:center;align-items:flex-start;overflow:visible}
-.lanyard-wrapper{position:relative;z-index:1;width:582px;min-width:582px;flex-shrink:0;padding:0 16px 36px;transform-origin:top center}
-.lanyard-swing{display:flex;flex-direction:column;align-items:center;width:100%;transform-origin:top center;animation:swing 3.5s ease-in-out infinite alternate}
+.lanyard-scale-box{width:100%;height:100%;display:flex;justify-content:center;align-items:center;overflow:visible}
+.lanyard-wrapper{position:relative;z-index:1;width:582px;min-width:582px;flex-shrink:0;padding:16px;transform-origin:center center}
+.lanyard-swing{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;transform-origin:50% -40vh;animation:swing 3.5s ease-in-out infinite alternate}
 @keyframes swing{0%{transform:rotate(-.8deg)}100%{transform:rotate(.8deg)}}
-.lanyard-strap{position:relative;z-index:20;width:56px;height:300px;background:var(--strap-color);border-left:3.5px solid var(--strap-border);border-right:3.5px solid var(--strap-border);display:flex;justify-content:space-between;padding:0 5px}
+.lanyard-strap{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);z-index:20;width:56px;height:120vh;background:var(--strap-color);border-left:3.5px solid var(--strap-border);border-right:3.5px solid var(--strap-border);display:flex;justify-content:space-between;padding:0 5px}
 .strap-stitching{width:2px;height:100%;border-left:2px dashed rgba(255,255,255,.28)}
 .strap-end-crimp{position:absolute;bottom:-4px;left:-2px;right:-2px;height:12px;background:linear-gradient(180deg,#e2e8f0,#94a3b8,#64748b);border:2.5px solid var(--strap-border);border-radius:3px}
-.badge-holder{position:relative;z-index:5;width:100%;max-width:550px;background:var(--holder-bg);border:4.5px solid var(--holder-border);border-radius:32px;padding:20px 20px 24px;box-shadow:0 18px 45px var(--badge-glow),0 5px 0 var(--holder-inner-border);margin-top:14px;transition:transform .2s ease}
+.badge-holder{position:relative;z-index:5;width:100%;max-width:550px;background:var(--holder-bg);border:4.5px solid var(--holder-border);border-radius:32px;padding:20px 20px 24px;box-shadow:0 18px 45px var(--badge-glow),0 5px 0 var(--holder-inner-border);margin-top:0;transition:transform .2s ease}
 .capsule-connector{position:absolute;top:-24px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:1}
 .capsule-ring{width:38px;height:21px;background:linear-gradient(180deg,#fff,#cbd5e1,#94a3b8);border:3.5px solid var(--holder-border);border-radius:12px}
 .capsule-body{width:17px;height:25px;background:linear-gradient(180deg,#f1f5f9,#cbd5e1,#64748b);border:3px solid var(--holder-border);border-radius:8px;margin-top:-6px}
@@ -592,7 +591,7 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
 </div>
 <script>
 const b=document.getElementById('themeBtn');b.onclick=()=>{const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t)};
-const lw=document.getElementById('lanyardWrapper'),sb=document.getElementById('scaleBox');function fit(){const s=innerWidth<582?Math.max(.42,innerWidth/582):1;lw.style.transform='scale('+s+')';sb.style.height=Math.ceil(lw.offsetHeight*s)+'px'}addEventListener('resize',fit);addEventListener('load',fit);fit();
+const lw=document.getElementById('lanyardWrapper');function fit(){const s=innerWidth<582?Math.max(.42,innerWidth/582):1;lw.style.transform='scale('+s+')'}addEventListener('resize',fit);addEventListener('load',fit);fit();
 const h=document.getElementById('badgeHolder');if(matchMedia('(hover:hover)').matches){document.addEventListener('mousemove',e=>{const r=h.getBoundingClientRect();h.style.transform='perspective(1000px) rotateX('+(-((e.clientY-(r.top+r.height/2))/(innerHeight/2))*12)+'deg) rotateY('+(((e.clientX-(r.left+r.width/2))/(innerWidth/2))*12)+'deg)'});document.addEventListener('mouseleave',()=>{h.style.transform='perspective(1000px) rotateX(0) rotateY(0)'})}
 </script>
 </body>
