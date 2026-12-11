@@ -633,6 +633,7 @@ body {
   display: flex;
   justify-content: center;
   align-items: flex-start;
+  overflow-x: hidden;
   overflow-y: auto;
   transition: max-width 0.3s ease;
 }
@@ -648,17 +649,31 @@ body {
 }
 
 /* -------------------------------------------------------------
-   Lanyard ID Badge Card Styles (Shared with Standalone)
+   Lanyard ID Badge Card Styles (Exact PC Proportions Scaled Cleanly)
 ------------------------------------------------------------- */
+.lanyard-scale-box {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow: visible;
+}
+
 .lanyard-wrapper {
   position: relative;
   z-index: 1;
+  width: 582px;
+  min-width: 582px;
+  flex-shrink: 0;
+  padding: 0 16px 36px;
+  transform-origin: top center;
+}
+
+.lanyard-swing {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 600px;
-  padding: 0 16px 40px;
   transform-origin: top center;
   animation: lanyardSwing 3.5s ease-in-out infinite alternate;
 }
@@ -1003,22 +1018,6 @@ body {
 .card-x:hover { background: var(--color-x); }
 .card-yt:hover { background: var(--color-yt); }
 .card-web:hover { background: var(--color-web); }
-
-/* Mobile Preview Simulation inside Frame */
-.preview-viewport.is-mobile .badge-holder {
-  padding: 13px 11px 17px;
-  border-radius: 24px;
-  border-width: 3.5px;
-}
-.preview-viewport.is-mobile .lanyard-strap { height: 70px; width: 44px; }
-.preview-viewport.is-mobile .id-body { padding: 12px 10px 14px; gap: 10px; min-height: 185px; }
-.preview-viewport.is-mobile .id-body.no-photo { min-height: 185px; }
-.preview-viewport.is-mobile .id-photo-col { width: 100px; }
-.preview-viewport.is-mobile .photo-frame { height: 122px; }
-.preview-viewport.is-mobile .id-name { font-size: 1.2rem; }
-.preview-viewport.is-mobile .id-logo-text { font-size: 1.15rem; }
-.preview-viewport.is-mobile .social-icon-cards { gap: 6px; }
-.preview-viewport.is-mobile .social-card { font-size: 1.2rem; border-radius: 9px; }
 
 /* Toast */
 .toast {

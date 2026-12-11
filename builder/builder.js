@@ -107,6 +107,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Preview elements
   const previewStage = document.getElementById('previewStage');
   const previewViewport = document.getElementById('previewViewport');
+  const lanyardScaleBox = document.getElementById('lanyardScaleBox');
+  const lanyardWrapper = document.getElementById('lanyardWrapper');
   const badgeHolder = document.getElementById('badgeHolder');
   const previewHeaderTitle = document.getElementById('previewHeaderTitle');
   const previewDeptBadge = document.getElementById('previewDeptBadge');
@@ -393,12 +395,28 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPreview();
   });
 
+  // Proportional PC-to-Mobile Scaling (exact same aspect ratio on every screen)
+  const DESIGN_WIDTH = 582;
+  function updatePreviewScale() {
+    if (!previewViewport || !lanyardWrapper || !lanyardScaleBox) return;
+    const availW = previewViewport.clientWidth;
+    const scale = availW < DESIGN_WIDTH ? Math.max(0.42, availW / DESIGN_WIDTH) : 1;
+    lanyardWrapper.style.transform = `scale(${scale})`;
+    lanyardScaleBox.style.height = `${Math.ceil(lanyardWrapper.offsetHeight * scale)}px`;
+  }
+
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(() => updatePreviewScale()).observe(previewViewport);
+  }
+  window.addEventListener('resize', updatePreviewScale);
+
   // Viewport Switcher (Desktop / Mobile)
   document.querySelectorAll('.vp-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('.vp-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       previewViewport.classList.toggle('is-mobile', btn.dataset.vp === 'mobile');
+      requestAnimationFrame(updatePreviewScale);
     });
   });
 
@@ -504,7 +522,9 @@ document.addEventListener('DOMContentLoaded', () => {
 body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text-dark);min-height:100dvh;display:flex;flex-direction:column;align-items:center;transition:background .35s,color .35s;perspective:1200px}
 .bg-pattern{position:fixed;inset:0;opacity:.12;pointer-events:none;background-image:radial-gradient(var(--text-sub) 1.5px,transparent 1.5px),radial-gradient(var(--text-sub) 1.5px,transparent 1.5px);background-size:32px 32px;background-position:0 0,16px 16px}
 .floating-theme-btn{position:fixed;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:2px solid var(--holder-border);background:var(--card-bg);color:var(--text-dark);cursor:pointer;font-size:1.1rem;z-index:50;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px var(--badge-glow)}
-.lanyard-wrapper{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:600px;padding:0 14px 40px;transform-origin:top center;animation:swing 3.5s ease-in-out infinite alternate}
+.lanyard-scale-box{width:100%;display:flex;justify-content:center;align-items:flex-start;overflow:visible}
+.lanyard-wrapper{position:relative;z-index:1;width:582px;min-width:582px;flex-shrink:0;padding:0 16px 36px;transform-origin:top center}
+.lanyard-swing{display:flex;flex-direction:column;align-items:center;width:100%;transform-origin:top center;animation:swing 3.5s ease-in-out infinite alternate}
 @keyframes swing{0%{transform:rotate(-.8deg)}100%{transform:rotate(.8deg)}}
 .lanyard-strap{position:relative;z-index:20;width:56px;height:100px;background:var(--strap-color);border-left:3.5px solid var(--strap-border);border-right:3.5px solid var(--strap-border);display:flex;justify-content:space-between;padding:0 5px}
 .strap-stitching{width:2px;height:100%;border-left:2px dashed rgba(255,255,255,.28)}
@@ -539,13 +559,14 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
 .social-card{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:14px;border:2.5px solid var(--card-border);background:var(--card-bg);color:var(--text-dark);font-size:1.65rem;text-decoration:none;box-shadow:2px 3px 0 var(--card-border);transition:.18s}
 .social-card:hover{transform:translate(-2px,-2px);box-shadow:4px 5px 0 var(--card-border);color:#fff}
 .card-ig:hover{background:linear-gradient(135deg,#f09433,#dc2743,#bc1888)}.card-tiktok:hover{background:#000}.card-fb:hover{background:#1877f2}.card-line:hover{background:#06c755}.card-x:hover{background:#0f1419}.card-yt:hover{background:#f00}.card-web:hover{background:#6366f1}
-@media(max-width:480px){.badge-holder{padding:13px 11px 17px;border-radius:24px}.lanyard-strap{height:75px;width:46px}.id-body,.id-body.no-photo{padding:12px 10px 14px;gap:10px;min-height:185px}.id-photo-col{width:105px}.photo-frame{height:122px}.id-name{font-size:1.25rem}.social-icon-cards{gap:6px}.social-card{font-size:1.2rem;border-radius:9px}}
 </style>
 </head>
 <body>
 <div class="bg-pattern"></div>
 <button id="themeBtn" class="floating-theme-btn" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
-<div class="lanyard-wrapper">
+<div class="lanyard-scale-box" id="scaleBox">
+<div class="lanyard-wrapper" id="lanyardWrapper">
+<div class="lanyard-swing">
   <div class="lanyard-strap"><div class="strap-stitching"></div><div class="strap-stitching"></div><div class="strap-end-crimp"></div></div>
   <main class="badge-holder" id="badgeHolder">
     <div class="capsule-connector"><div class="capsule-ring"></div><div class="capsule-body"></div></div>
@@ -567,8 +588,11 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
     </div>
   </main>
 </div>
+</div>
+</div>
 <script>
 const b=document.getElementById('themeBtn');b.onclick=()=>{const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t)};
+const lw=document.getElementById('lanyardWrapper'),sb=document.getElementById('scaleBox');function fit(){const s=innerWidth<582?Math.max(.42,innerWidth/582):1;lw.style.transform='scale('+s+')';sb.style.height=Math.ceil(lw.offsetHeight*s)+'px'}addEventListener('resize',fit);addEventListener('load',fit);fit();
 const h=document.getElementById('badgeHolder');if(matchMedia('(hover:hover)').matches){document.addEventListener('mousemove',e=>{const r=h.getBoundingClientRect();h.style.transform='perspective(1000px) rotateX('+(-((e.clientY-(r.top+r.height/2))/(innerHeight/2))*12)+'deg) rotateY('+(((e.clientX-(r.left+r.width/2))/(innerWidth/2))*12)+'deg)'});document.addEventListener('mouseleave',()=>{h.style.transform='perspective(1000px) rotateX(0) rotateY(0)'})}
 </script>
 </body>
@@ -577,4 +601,5 @@ const h=document.getElementById('badgeHolder');if(matchMedia('(hover:hover)').ma
 
   // Initialize
   syncInputsFromState();
+  requestAnimationFrame(updatePreviewScale);
 });

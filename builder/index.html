@@ -197,64 +197,68 @@
 
       <!-- Simulated Viewport Frame -->
       <div class="preview-viewport" id="previewViewport">
-        <div class="lanyard-wrapper" id="lanyardWrapper">
-          <!-- Lanyard Strap -->
-          <div class="lanyard-strap" aria-hidden="true">
-            <div class="strap-stitching left"></div>
-            <div class="strap-stitching right"></div>
-            <div class="strap-end-crimp"></div>
-          </div>
-
-          <!-- ID Badge Holder -->
-          <div class="badge-holder" id="badgeHolder">
-            <div class="capsule-connector" aria-hidden="true">
-              <div class="capsule-ring"></div>
-              <div class="capsule-body"></div>
-            </div>
-
-            <div class="holder-slots">
-              <span class="slot slot-left"></span>
-              <span class="slot slot-center"></span>
-              <span class="slot slot-right"></span>
-            </div>
-
-            <!-- The ID Card -->
-            <div class="id-card" id="previewCard">
-              <div class="id-header" id="previewHeader">
-                <div class="id-logo-wrap">
-                  <span class="id-mascot-icon"><i class="fa-solid fa-id-badge"></i></span>
-                  <span class="id-logo-text" id="previewHeaderTitle">Profile Card</span>
-                </div>
-                <div class="id-dept-badge" id="previewDeptBadge">ID-2026</div>
+        <div class="lanyard-scale-box" id="lanyardScaleBox">
+          <div class="lanyard-wrapper" id="lanyardWrapper">
+            <div class="lanyard-swing">
+              <!-- Lanyard Strap -->
+              <div class="lanyard-strap" aria-hidden="true">
+                <div class="strap-stitching left"></div>
+                <div class="strap-stitching right"></div>
+                <div class="strap-end-crimp"></div>
               </div>
 
-              <div class="id-body" id="previewBody">
-                <!-- Left Column: Photo -->
-                <div class="id-photo-col" id="previewPhotoCol">
-                  <div class="photo-frame" id="previewPhotoFrame">
-                    <img id="previewPhotoImg" src="" alt="Profile Photo" class="id-avatar-img" style="display:none;">
-                    <div id="previewPhotoPlaceholder" class="photo-placeholder">
-                      <i class="fa-solid fa-user"></i>
-                    </div>
-                  </div>
-                  <button type="button" class="photo-copy-btn" id="previewCopyBtn" title="คัดลอกลิงก์โปรไฟล์">
-                    <i class="fa-regular fa-copy"></i>
-                  </button>
+              <!-- ID Badge Holder -->
+              <div class="badge-holder" id="badgeHolder">
+                <div class="capsule-connector" aria-hidden="true">
+                  <div class="capsule-ring"></div>
+                  <div class="capsule-body"></div>
                 </div>
 
-                <!-- Right Column: Info -->
-                <div class="id-info-col">
-                  <div class="id-name-box">
-                    <h1 class="id-name" id="previewName">YOUR NAME</h1>
-                    <div class="id-thai-name" id="previewSubName">@username</div>
+                <div class="holder-slots">
+                  <span class="slot slot-left"></span>
+                  <span class="slot slot-center"></span>
+                  <span class="slot slot-right"></span>
+                </div>
+
+                <!-- The ID Card -->
+                <div class="id-card" id="previewCard">
+                  <div class="id-header" id="previewHeader">
+                    <div class="id-logo-wrap">
+                      <span class="id-mascot-icon"><i class="fa-solid fa-id-badge"></i></span>
+                      <span class="id-logo-text" id="previewHeaderTitle">Profile Card</span>
+                    </div>
+                    <div class="id-dept-badge" id="previewDeptBadge">ID-2026</div>
                   </div>
 
-                  <div class="id-role-badge" id="previewRole">CREATOR • PROFILE</div>
+                  <div class="id-body" id="previewBody">
+                    <!-- Left Column: Photo -->
+                    <div class="id-photo-col" id="previewPhotoCol">
+                      <div class="photo-frame" id="previewPhotoFrame">
+                        <img id="previewPhotoImg" src="" alt="Profile Photo" class="id-avatar-img" style="display:none;">
+                        <div id="previewPhotoPlaceholder" class="photo-placeholder">
+                          <i class="fa-solid fa-user"></i>
+                        </div>
+                      </div>
+                      <button type="button" class="photo-copy-btn" id="previewCopyBtn" title="คัดลอกลิงก์โปรไฟล์">
+                        <i class="fa-regular fa-copy"></i>
+                      </button>
+                    </div>
 
-                  <div class="dashed-divider"></div>
+                    <!-- Right Column: Info -->
+                    <div class="id-info-col">
+                      <div class="id-name-box">
+                        <h1 class="id-name" id="previewName">YOUR NAME</h1>
+                        <div class="id-thai-name" id="previewSubName">@username</div>
+                      </div>
 
-                  <div class="social-icon-cards" id="previewSocialGrid">
-                    <!-- Dynamic Social Buttons -->
+                      <div class="id-role-badge" id="previewRole">CREATOR • PROFILE</div>
+
+                      <div class="dashed-divider"></div>
+
+                      <div class="social-icon-cards" id="previewSocialGrid">
+                        <!-- Dynamic Social Buttons -->
+                      </div>
+                    </div>
                   </div>
                 </div>
               </div>

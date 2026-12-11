@@ -94,15 +94,29 @@
       z-index: 50;
     }
 
+    .lanyard-scale-box {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      overflow: visible;
+    }
+
     .lanyard-wrapper {
       position: relative;
       z-index: 1;
+      width: 582px;
+      min-width: 582px;
+      flex-shrink: 0;
+      padding: 0 16px 36px;
+      transform-origin: top center;
+    }
+
+    .lanyard-swing {
       display: flex;
       flex-direction: column;
       align-items: center;
       width: 100%;
-      max-width: 600px;
-      padding: 0 14px 36px;
       transform-origin: top center;
       animation: lanyardSwing 3.5s ease-in-out infinite alternate;
     }
@@ -211,18 +225,6 @@
 
     .toast { position: fixed; bottom: 24px; background: #06C755; color: #fff; border: 2.5px solid var(--card-border); padding: 8px 18px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; opacity: 0; transform: translateY(20px); pointer-events: none; transition: .25s; z-index: 200; }
     .toast.show { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 480px) {
-      .lanyard-strap { height: 75px; width: 46px; }
-      .badge-holder { padding: 13px 11px 17px; border-radius: 24px; border-width: 3.5px; }
-      .id-body, .id-body.no-photo { padding: 12px 10px 14px; gap: 10px; min-height: 185px; }
-      .id-photo-col { width: 105px; }
-      .photo-frame { height: 122px; }
-      .id-name { font-size: 1.25rem; }
-      .id-logo-text { font-size: 1.15rem; }
-      .social-icon-cards { gap: 6px; }
-      .social-card { font-size: 1.2rem; border-radius: 9px; }
-    }
   </style>
 </head>
 
@@ -233,54 +235,58 @@
     <i class="fa-solid fa-moon"></i>
   </button>
 
-  <div class="lanyard-wrapper">
-    <div class="lanyard-strap" aria-hidden="true">
-      <div class="strap-stitching"></div>
-      <div class="strap-stitching"></div>
-      <div class="strap-end-crimp"></div>
-    </div>
-
-    <main class="badge-holder" id="badgeHolder">
-      <div class="capsule-connector" aria-hidden="true">
-        <div class="capsule-ring"></div>
-        <div class="capsule-body"></div>
-      </div>
-
-      <div class="holder-slots">
-        <span class="slot slot-left"></span>
-        <span class="slot slot-center"></span>
-        <span class="slot slot-right"></span>
-      </div>
-
-      <div class="id-card">
-        <div class="id-header">
-          <div class="id-logo-wrap">
-            <span class="id-mascot-icon"><i class="fa-solid fa-id-badge"></i></span>
-            <span class="id-logo-text" id="viewHeaderTitle">Profile Card</span>
-          </div>
-          <div class="id-dept-badge" id="viewDeptBadge"></div>
+  <div class="lanyard-scale-box" id="lanyardScaleBox">
+    <div class="lanyard-wrapper" id="lanyardWrapper">
+      <div class="lanyard-swing">
+        <div class="lanyard-strap" aria-hidden="true">
+          <div class="strap-stitching"></div>
+          <div class="strap-stitching"></div>
+          <div class="strap-end-crimp"></div>
         </div>
 
-        <div class="id-body" id="viewBody">
-          <div class="id-photo-col" id="viewPhotoCol">
-            <div class="photo-frame" id="viewPhotoFrame"></div>
-            <button id="copyProfileBtn" class="photo-copy-btn" title="คัดลอกลิงก์โปรไฟล์">
-              <i class="fa-regular fa-copy"></i>
-            </button>
+        <main class="badge-holder" id="badgeHolder">
+          <div class="capsule-connector" aria-hidden="true">
+            <div class="capsule-ring"></div>
+            <div class="capsule-body"></div>
           </div>
 
-          <div class="id-info-col">
-            <div>
-              <h1 class="id-name" id="viewName">PROFILE</h1>
-              <div class="id-thai-name" id="viewSubName"></div>
+          <div class="holder-slots">
+            <span class="slot slot-left"></span>
+            <span class="slot slot-center"></span>
+            <span class="slot slot-right"></span>
+          </div>
+
+          <div class="id-card">
+            <div class="id-header">
+              <div class="id-logo-wrap">
+                <span class="id-mascot-icon"><i class="fa-solid fa-id-badge"></i></span>
+                <span class="id-logo-text" id="viewHeaderTitle">Profile Card</span>
+              </div>
+              <div class="id-dept-badge" id="viewDeptBadge"></div>
             </div>
-            <div class="id-role-badge" id="viewRole"></div>
-            <div class="dashed-divider"></div>
-            <div class="social-icon-cards" id="viewSocials"></div>
+
+            <div class="id-body" id="viewBody">
+              <div class="id-photo-col" id="viewPhotoCol">
+                <div class="photo-frame" id="viewPhotoFrame"></div>
+                <button id="copyProfileBtn" class="photo-copy-btn" title="คัดลอกลิงก์โปรไฟล์">
+                  <i class="fa-regular fa-copy"></i>
+                </button>
+              </div>
+
+              <div class="id-info-col">
+                <div>
+                  <h1 class="id-name" id="viewName">PROFILE</h1>
+                  <div class="id-thai-name" id="viewSubName"></div>
+                </div>
+                <div class="id-role-badge" id="viewRole"></div>
+                <div class="dashed-divider"></div>
+                <div class="social-icon-cards" id="viewSocials"></div>
+              </div>
+            </div>
           </div>
-        </div>
+        </main>
       </div>
-    </main>
+    </div>
   </div>
 
   <a href="index.html" class="create-own-pill">
@@ -405,6 +411,19 @@
         setTimeout(() => t.classList.remove('show'), 2200);
       });
     });
+
+    // Proportional PC-to-Mobile Scaling
+    const lanyardWrapper = document.getElementById('lanyardWrapper');
+    const lanyardScaleBox = document.getElementById('lanyardScaleBox');
+    function fitCardScale() {
+      const w = window.innerWidth;
+      const scale = w < 582 ? Math.max(0.42, w / 582) : 1;
+      lanyardWrapper.style.transform = `scale(${scale})`;
+      lanyardScaleBox.style.height = `${Math.ceil(lanyardWrapper.offsetHeight * scale)}px`;
+    }
+    window.addEventListener('resize', fitCardScale);
+    window.addEventListener('load', fitCardScale);
+    fitCardScale();
 
     const holder = document.getElementById('badgeHolder');
     if (window.matchMedia('(hover: hover)').matches) {
