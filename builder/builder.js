@@ -395,13 +395,17 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPreview();
   });
 
-  // Proportional PC-to-Mobile Scaling (exact same aspect ratio on every screen)
+  // Proportional PC-to-Mobile Scaling (exact X/Y center on every screen)
   const DESIGN_WIDTH = 582;
+  const DESIGN_HEIGHT = 440;
   function updatePreviewScale() {
     if (!previewViewport || !lanyardWrapper) return;
     const availW = previewViewport.clientWidth;
-    const scale = availW < DESIGN_WIDTH ? Math.max(0.42, availW / DESIGN_WIDTH) : 1;
-    lanyardWrapper.style.transform = `scale(${scale})`;
+    const availH = previewViewport.clientHeight;
+    const scaleW = availW / DESIGN_WIDTH;
+    const scaleH = availH > 0 ? availH / DESIGN_HEIGHT : 1;
+    const scale = Math.min(1, scaleW, scaleH);
+    lanyardWrapper.style.setProperty('--card-scale', Math.max(0.38, scale));
   }
 
   if (typeof ResizeObserver !== 'undefined') {
@@ -521,8 +525,8 @@ document.addEventListener('DOMContentLoaded', () => {
 body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text-dark);height:100dvh;min-height:100dvh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:background .35s,color .35s;perspective:1200px}
 .bg-pattern{position:fixed;inset:0;opacity:.12;pointer-events:none;background-image:radial-gradient(var(--text-sub) 1.5px,transparent 1.5px),radial-gradient(var(--text-sub) 1.5px,transparent 1.5px);background-size:32px 32px;background-position:0 0,16px 16px}
 .floating-theme-btn{position:fixed;top:16px;right:16px;width:42px;height:42px;border-radius:50%;border:2px solid var(--holder-border);background:var(--card-bg);color:var(--text-dark);cursor:pointer;font-size:1.1rem;z-index:50;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px var(--badge-glow)}
-.lanyard-scale-box{width:100%;height:100%;display:flex;justify-content:center;align-items:center;overflow:visible}
-.lanyard-wrapper{position:relative;z-index:1;width:582px;min-width:582px;flex-shrink:0;padding:16px;transform-origin:center center}
+.lanyard-scale-box{position:fixed;inset:0;width:100%;height:100%;overflow:hidden}
+.lanyard-wrapper{position:absolute;top:50%;left:50%;z-index:1;width:550px;min-width:550px;padding:0;transform:translate(-50%,-50%) scale(var(--card-scale,1));transform-origin:center center}
 .lanyard-swing{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;transform-origin:50% -40vh;animation:swing 3.5s ease-in-out infinite alternate}
 @keyframes swing{0%{transform:rotate(-.8deg)}100%{transform:rotate(.8deg)}}
 .lanyard-strap{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);z-index:20;width:56px;height:120vh;background:var(--strap-color);border-left:3.5px solid var(--strap-border);border-right:3.5px solid var(--strap-border);display:flex;justify-content:space-between;padding:0 5px}
@@ -591,7 +595,7 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
 </div>
 <script>
 const b=document.getElementById('themeBtn');b.onclick=()=>{const t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',t)};
-const lw=document.getElementById('lanyardWrapper');function fit(){const s=innerWidth<582?Math.max(.42,innerWidth/582):1;lw.style.transform='scale('+s+')'}addEventListener('resize',fit);addEventListener('load',fit);fit();
+const lw=document.getElementById('lanyardWrapper');function fit(){const s=Math.min(1,innerWidth/582,innerHeight/440);lw.style.setProperty('--card-scale',Math.max(.38,s))}addEventListener('resize',fit);addEventListener('load',fit);fit();
 const h=document.getElementById('badgeHolder');if(matchMedia('(hover:hover)').matches){document.addEventListener('mousemove',e=>{const r=h.getBoundingClientRect();h.style.transform='perspective(1000px) rotateX('+(-((e.clientY-(r.top+r.height/2))/(innerHeight/2))*12)+'deg) rotateY('+(((e.clientX-(r.left+r.width/2))/(innerWidth/2))*12)+'deg)'});document.addEventListener('mouseleave',()=>{h.style.transform='perspective(1000px) rotateX(0) rotateY(0)'})}
 </script>
 </body>
