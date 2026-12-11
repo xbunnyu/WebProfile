@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chutyaphat (Profile ID Card)</title>
+  <meta name="description" content="บัตรประจำตัวโปรไฟล์ของ Chutyaphat รวมช่องทางติดต่อ TikTok, Facebook และ LINE">
+
+  <!-- Google Fonts: Prompt & Rubik -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Prompt:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Rubik:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Floating background pattern -->
+  <div class="bg-pattern"></div>
+
+  <!-- Theme Toggle Floating Button -->
+  <button id="themeToggleBtn" class="floating-theme-btn" title="เปลี่ยนโหมดสี (สว่าง/มืด)" aria-label="เปลี่ยนโหมดสี">
+    <i class="fa-solid fa-moon"></i>
+  </button>
+
+  <!-- Lanyard System Container -->
+  <div class="lanyard-wrapper" id="lanyardWrapper">
+    <!-- Lanyard Strap -->
+    <div class="lanyard-strap" aria-hidden="true">
+      <div class="strap-stitching left"></div>
+      <div class="strap-stitching right"></div>
+      <div class="strap-end-crimp"></div>
+    </div>
+
+    <!-- ID Badge Holder -->
+    <main class="badge-holder" id="badgeHolder">
+      <!-- Capsule Connector -->
+      <div class="capsule-connector" aria-hidden="true">
+        <div class="capsule-ring"></div>
+        <div class="capsule-body"></div>
+      </div>
+
+      <!-- Clip Slots at Top -->
+      <div class="holder-slots">
+        <span class="slot slot-left"></span>
+        <span class="slot slot-center" id="slotCenter"></span>
+        <span class="slot slot-right"></span>
+      </div>
+
+      <!-- The Real ID Card (แบบเน้นชื่อ ไม่มีรูป) -->
+      <div class="id-card">
+        <!-- Top Banner Header -->
+        <div class="id-header">
+          <div class="id-logo-wrap">
+            <span class="id-mascot-icon"><i class="fa-solid fa-id-badge"></i></span>
+            <span class="id-logo-text">Profile Card</span>
+          </div>
+          <button id="copyProfileBtn" class="header-copy-btn" title="คัดลอกลิงก์โปรไฟล์"
+            aria-label="คัดลอกลิงก์โปรไฟล์">
+            <i class="fa-regular fa-copy"></i>
+          </button>
+        </div>
+
+        <!-- Card Body (Centered Name Layout) -->
+        <div class="id-body">
+          <div class="id-name-section">
+            <h1 class="id-name">CHUTYAPHAT</h1>
+            <div class="id-handle">@chutyaphat</div>
+          </div>
+
+          <!-- Dashed separator -->
+          <div class="dashed-divider"></div>
+
+          <!-- Social Icon Cards Grid (TikTok, Facebook, LINE) -->
+          <div class="social-icon-cards">
+            <!-- 1. TikTok -->
+            <a href="https://www.tiktok.com/@chutyaphat?_r=1&_t=ZS-9C8XDxUGaRk" target="_blank"
+              rel="noopener noreferrer" class="social-card card-tiktok" title="TikTok (@chutyaphat)"
+              aria-label="TikTok">
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+
+            <!-- 2. Facebook -->
+            <a href="https://www.facebook.com/share/1CtfaAZUbx/" target="_blank" rel="noopener noreferrer"
+              class="social-card card-fb" title="Facebook" aria-label="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+
+            <!-- 3. LINE Add -->
+            <a href="https://line.me/ti/p/nPeNebbrY-" target="_blank" rel="noopener noreferrer"
+              class="social-card card-line" title="LINE Add" aria-label="LINE Add">
+              <i class="fa-brands fa-line"></i>
+            </a>
+          </div>
+
+          <!-- ID Card Barcode -->
+          <div class="barcode-wrapper" aria-hidden="true">
+            <div class="barcode-lines">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="barcode-info">CHUTYAPHAT</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-check-circle"></i>
+    <span id="toastMsg">คัดลอกลิงก์เรียบร้อยแล้ว!</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
