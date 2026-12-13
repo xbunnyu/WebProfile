@@ -201,10 +201,16 @@
     .dashed-divider { border-top: 2.5px dashed var(--dashed-line); margin: 14px 0; width: 100%; }
 
     .social-icon-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
-    .social-icon-cards.is-compact { grid-template-columns: repeat(4, 42px); justify-content: space-between; row-gap: 8px; column-gap: 0; width: 100%; }
+    .social-icon-cards.is-compact { grid-template-columns: repeat(4, 42px); justify-content: center; gap: 8px; width: 100%; }
     .social-icon-cards.is-compact .social-card { width: 42px; height: 42px; aspect-ratio: 1 / 1; font-size: 1.15rem; border-radius: 10px; border-width: 2px; box-shadow: 1.5px 2px 0 var(--card-border); }
-    .social-icon-cards.is-ultra-compact { grid-template-columns: repeat(6, 38px); justify-content: space-between; row-gap: 7px; column-gap: 0; width: 100%; }
+    .social-icon-cards.is-ultra-compact { grid-template-columns: repeat(6, 38px); justify-content: center; gap: 6px; width: 100%; }
     .social-icon-cards.is-ultra-compact .social-card { width: 38px; height: 38px; aspect-ratio: 1 / 1; font-size: 1rem; border-radius: 9px; border-width: 2px; box-shadow: 1.5px 2px 0 var(--card-border); }
+    .card-stickers-layer { position: absolute; inset: 0; pointer-events: none; z-index: 15; }
+    .card-sticker-badge { position: absolute; font-size: 1.85rem; line-height: 1; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 4px 6px rgba(0,0,0,.28)); user-select: none; }
+    .card-sticker-badge.pos-0 { top: -12px; right: -10px; transform: rotate(12deg); }
+    .card-sticker-badge.pos-1 { bottom: -12px; left: -10px; transform: rotate(-10deg); }
+    .card-sticker-badge.pos-2 { bottom: -12px; right: -10px; transform: rotate(8deg); }
+    .card-sticker-badge.pos-3 { top: -12px; left: -10px; transform: rotate(-12deg); }
     .id-info-col.has-compact-socials .dashed-divider { margin: 9px 0; }
     .social-card { aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; border-radius: 14px; border: 2.5px solid var(--card-border); background: var(--card-bg); color: var(--text-dark); font-size: 1.65rem; text-decoration: none; box-shadow: 2px 3px 0 var(--card-border); transition: .18s; }
     .social-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 5px 0 var(--card-border); color: #fff; }
@@ -264,6 +270,7 @@
         </div>
 
         <main class="badge-holder" id="badgeHolder">
+          <div class="card-stickers-layer" id="viewStickersLayer" aria-hidden="true"></div>
           <div class="capsule-connector" aria-hidden="true">
             <div class="capsule-ring"></div>
             <div class="capsule-body"></div>
@@ -421,8 +428,32 @@
       a.rel = 'noopener noreferrer';
       a.title = info.label;
       a.innerHTML = `<i class="${info.icon}"></i>`;
+      a.addEventListener('click', () => trackEvent('link_click', s.platform));
       socialGrid.appendChild(a);
     });
+
+    // Render stickers
+    const stickersLayer = document.getElementById('viewStickersLayer');
+    const stickers = Array.isArray(cfg.stickers) ? cfg.stickers.slice(0, 4) : [];
+    stickersLayer.innerHTML = stickers
+      .map((emoji, idx) => `<span class="card-sticker-badge pos-${idx}">${emoji}</span>`)
+      .join('');
+
+    // Lightweight Traffic Analytics (Local Demo + Supabase hook ready)
+    function trackEvent(type, platform) {
+      try {
+        const key = 'badgecard_demo_analytics_v1';
+        const stats = JSON.parse(localStorage.getItem(key) || '{"views":0,"clicks":0,"byPlatform":{}}');
+        if (type === 'page_view') stats.views = (stats.views || 0) + 1;
+        if (type === 'link_click') {
+          stats.clicks = (stats.clicks || 0) + 1;
+          stats.byPlatform = stats.byPlatform || {};
+          stats.byPlatform[platform] = (stats.byPlatform[platform] || 0) + 1;
+        }
+        localStorage.setItem(key, JSON.stringify(stats));
+      } catch {}
+    }
+    trackEvent('page_view');
 
     // Interactions
     document.getElementById('themeToggleBtn').addEventListener('click', () => {

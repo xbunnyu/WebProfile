@@ -8,6 +8,9 @@
  */
 
 const STORAGE_KEY = 'badgecard_builder_draft_v1';
+const ANALYTICS_KEY = 'badgecard_demo_analytics_v1';
+
+const AVAILABLE_STICKERS = ['✨', '⭐', '💖', '🔥', '🐱', '🐰', '🎮', '🎵', '☕', '🌸', '👑', '🦋'];
 
 const SOCIAL_PLATFORMS = {
   ig:      { label: 'Instagram',   icon: 'fa-brands fa-instagram',  cls: 'card-ig',      placeholder: 'https://instagram.com/username' },
@@ -34,6 +37,7 @@ const DEFAULT_STATE = {
   holderColor: '#e6502c',
   headerColor: '#76638b',
   theme: 'light',
+  stickers: [],
   socials: [
     { platform: 'ig', url: 'https://instagram.com/' },
     { platform: 'tiktok', url: 'https://tiktok.com/' },
@@ -106,6 +110,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const headerSwatches = document.getElementById('headerSwatches');
   const socialLinksList = document.getElementById('socialLinksList');
   const addSocialBtn = document.getElementById('addSocialBtn');
+  const stickerPickerGrid = document.getElementById('stickerPickerGrid');
+  const previewStickersLayer = document.getElementById('previewStickersLayer');
+  const statViewsCount = document.getElementById('statViewsCount');
+  const statClicksCount = document.getElementById('statClicksCount');
 
   // Preview elements
   const previewStage = document.getElementById('previewStage');
@@ -153,8 +161,53 @@ document.addEventListener('DOMContentLoaded', () => {
     photoControlsWrap.style.display = state.showPhoto ? 'block' : 'none';
     updateActiveSwatch(holderSwatches, state.holderColor);
     updateActiveSwatch(headerSwatches, state.headerColor);
+    renderStickerPicker();
     renderSocialEditor();
     renderPreview();
+    renderAnalyticsPreview();
+  }
+
+  function renderAnalyticsPreview() {
+    if (!statViewsCount || !statClicksCount) return;
+    try {
+      const stats = JSON.parse(localStorage.getItem(ANALYTICS_KEY) || '{"views":0,"clicks":0}');
+      statViewsCount.textContent = (stats.views || 0).toLocaleString();
+      statClicksCount.textContent = (stats.clicks || 0).toLocaleString();
+    } catch {
+      statViewsCount.textContent = '0';
+      statClicksCount.textContent = '0';
+    }
+  }
+
+  function renderStickerPicker() {
+    if (!stickerPickerGrid) return;
+    const selected = Array.isArray(state.stickers) ? state.stickers : [];
+    stickerPickerGrid.innerHTML = '';
+    AVAILABLE_STICKERS.forEach((emoji) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sticker-pick-btn' + (selected.includes(emoji) ? ' active' : '');
+      btn.textContent = emoji;
+      btn.title = selected.includes(emoji) ? 'คลิกเพื่อนำออก' : 'คลิกเพื่อติดบนการ์ด';
+      btn.addEventListener('click', () => {
+        const list = Array.isArray(state.stickers) ? [...state.stickers] : [];
+        const idx = list.indexOf(emoji);
+        if (idx >= 0) {
+          list.splice(idx, 1);
+        } else {
+          if (list.length >= 4) {
+            showToast('ติดสติ๊กเกอร์ได้สูงสุด 4 ชิ้นครับ');
+            return;
+          }
+          list.push(emoji);
+        }
+        state.stickers = list;
+        saveDraft();
+        renderStickerPicker();
+        renderPreview();
+      });
+      stickerPickerGrid.appendChild(btn);
+    });
   }
 
   function updateActiveSwatch(container, hex) {
@@ -277,6 +330,14 @@ document.addEventListener('DOMContentLoaded', () => {
       a.innerHTML = `<i class="${info.icon}"></i>`;
       previewSocialGrid.appendChild(a);
     });
+
+    // Stickers overlay on card corners
+    if (previewStickersLayer) {
+      const stickers = Array.isArray(state.stickers) ? state.stickers.slice(0, 4) : [];
+      previewStickersLayer.innerHTML = stickers
+        .map((emoji, idx) => `<span class="card-sticker-badge pos-${idx}">${emoji}</span>`)
+        .join('');
+    }
   }
 
   // Bind text inputs
@@ -459,6 +520,7 @@ document.addEventListener('DOMContentLoaded', () => {
       holderColor: state.holderColor,
       headerColor: state.headerColor,
       theme: state.theme,
+      stickers: Array.isArray(state.stickers) ? state.stickers.slice(0, 4) : [],
       socials: state.socials.filter((s) => s.url).slice(0, 12),
     };
     const encoded = encodeConfig(sharePayload);
@@ -510,6 +572,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const validList = cfg.socials.filter((s) => SOCIAL_PLATFORMS[s.platform]).slice(0, 12);
     const socialModeClass = validList.length > 8 ? 'is-ultra-compact' : (validList.length > 4 ? 'is-compact' : '');
     const infoCompactClass = validList.length > 4 ? 'has-compact-socials' : '';
+    const stickersHtml = (Array.isArray(cfg.stickers) ? cfg.stickers.slice(0, 4) : [])
+      .map((emoji, idx) => `<span class="card-sticker-badge pos-${idx}">${escapeHtml(emoji)}</span>`)
+      .join('');
     const socialsHtml = validList
       .map((s) => {
         const info = SOCIAL_PLATFORMS[s.platform];
@@ -567,10 +632,13 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
 .id-body.no-photo .id-role-badge{align-self:center}
 .dashed-divider{border-top:2.5px dashed var(--dashed-line);margin:14px 0;width:100%}
 .social-icon-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:100%}
-.social-icon-cards.is-compact{grid-template-columns:repeat(4,42px);justify-content:space-between;row-gap:8px;column-gap:0;width:100%}
+.social-icon-cards.is-compact{grid-template-columns:repeat(4,42px);justify-content:center;gap:8px;width:100%}
 .social-icon-cards.is-compact .social-card{width:42px;height:42px;aspect-ratio:1/1;font-size:1.15rem;border-radius:10px;border-width:2px;box-shadow:1.5px 2px 0 var(--card-border)}
-.social-icon-cards.is-ultra-compact{grid-template-columns:repeat(6,38px);justify-content:space-between;row-gap:7px;column-gap:0;width:100%}
+.social-icon-cards.is-ultra-compact{grid-template-columns:repeat(6,38px);justify-content:center;gap:6px;width:100%}
 .social-icon-cards.is-ultra-compact .social-card{width:38px;height:38px;aspect-ratio:1/1;font-size:1rem;border-radius:9px;border-width:2px;box-shadow:1.5px 2px 0 var(--card-border)}
+.card-stickers-layer{position:absolute;inset:0;pointer-events:none;z-index:15}
+.card-sticker-badge{position:absolute;font-size:1.85rem;line-height:1;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 4px 6px rgba(0,0,0,.28))}
+.card-sticker-badge.pos-0{top:-12px;right:-10px;transform:rotate(12deg)}.card-sticker-badge.pos-1{bottom:-12px;left:-10px;transform:rotate(-10deg)}.card-sticker-badge.pos-2{bottom:-12px;right:-10px;transform:rotate(8deg)}.card-sticker-badge.pos-3{top:-12px;left:-10px;transform:rotate(-12deg)}
 .id-info-col.has-compact-socials .dashed-divider{margin:9px 0}
 .id-body.no-photo .social-icon-cards{max-width:310px}
 .social-card{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:14px;border:2.5px solid var(--card-border);background:var(--card-bg);color:var(--text-dark);font-size:1.65rem;text-decoration:none;box-shadow:2px 3px 0 var(--card-border);transition:.18s}
@@ -586,6 +654,7 @@ body{font-family:var(--font-prompt);background:var(--bg-canvas);color:var(--text
 <div class="lanyard-swing">
   <div class="lanyard-strap"><div class="strap-stitching"></div><div class="strap-stitching"></div><div class="strap-end-crimp"></div></div>
   <main class="badge-holder" id="badgeHolder">
+    <div class="card-stickers-layer">${stickersHtml}</div>
     <div class="capsule-connector"><div class="capsule-ring"></div><div class="capsule-body"></div></div>
     <div class="holder-slots"><span class="slot slot-left"></span><span class="slot slot-center"></span><span class="slot slot-right"></span></div>
     <div class="id-card">

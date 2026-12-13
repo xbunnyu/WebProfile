@@ -17,7 +17,7 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="builder.css?v=20261214">
+  <link rel="stylesheet" href="builder.css?v=20261214b">
 </head>
 
 <body>
@@ -157,7 +157,18 @@
         </div>
       </section>
 
-      <!-- Section 4: Social Links -->
+      <!-- Section 4: Stickers & Decorations -->
+      <section class="editor-section">
+        <div class="section-header-row">
+          <h2 class="section-title"><i class="fa-solid fa-face-smile"></i> สติ๊กเกอร์ & ของตกแต่ง</h2>
+          <span style="font-size:0.72rem;color:#6b7280;">เลือกได้สูงสุด 4 ชิ้น</span>
+        </div>
+        <div id="stickerPickerGrid" class="sticker-picker-grid">
+          <!-- Populated by builder.js -->
+        </div>
+      </section>
+
+      <!-- Section 5: Social Links -->
       <section class="editor-section">
         <div class="section-header-row">
           <h2 class="section-title"><i class="fa-solid fa-share-nodes"></i> ลิงก์โซเชียล</h2>
@@ -168,6 +179,21 @@
 
         <div id="socialLinksList" class="social-links-list">
           <!-- Populated dynamically by builder.js -->
+        </div>
+      </section>
+
+      <!-- Section 6: Traffic Analytics Preview -->
+      <section class="editor-section">
+        <h2 class="section-title"><i class="fa-solid fa-chart-simple"></i> สถิติ Traffic (Demo / Supabase)</h2>
+        <div class="analytics-mini-grid">
+          <div class="analytics-stat-box">
+            <strong id="statViewsCount">0</strong>
+            <span>ยอดเข้าชมการ์ด (Views)</span>
+          </div>
+          <div class="analytics-stat-box">
+            <strong id="statClicksCount">0</strong>
+            <span>ยอดคลิกลิงก์ (Clicks)</span>
+          </div>
         </div>
       </section>
 
@@ -210,6 +236,9 @@
 
               <!-- ID Badge Holder -->
               <div class="badge-holder" id="badgeHolder">
+                <!-- Die-cut Stickers Overlay Layer -->
+                <div class="card-stickers-layer" id="previewStickersLayer" aria-hidden="true"></div>
+
                 <div class="capsule-connector" aria-hidden="true">
                   <div class="capsule-ring"></div>
                   <div class="capsule-body"></div>
@@ -276,8 +305,8 @@
     <span id="toastMsg">ดำเนินการเรียบร้อย!</span>
   </div>
 
-  <script src="auth.js?v=20261214"></script>
-  <script src="builder.js?v=20261214"></script>
+  <script src="auth.js?v=20261214b"></script>
+  <script src="builder.js?v=20261214b"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const slot = document.getElementById('editorAuthSlot');
