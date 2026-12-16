@@ -17,7 +17,8 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="builder.css?v=20261214b">
+  <link rel="stylesheet" href="builder.css?v=20261216">
+  <link rel="stylesheet" href="templates.css?v=20261216">
 </head>
 
 <body>
@@ -65,6 +66,29 @@
           <i class="fa-solid fa-rotate-left"></i>
         </button>
       </div>
+
+      <!-- Section 0: Template Style Switcher (2 Horizontal + 2 Vertical) -->
+      <section class="editor-section">
+        <h2 class="section-title"><i class="fa-solid fa-layer-group"></i> เลือกทรงการ์ด (4 สไตล์)</h2>
+        <div class="template-switcher-grid" id="templateSwitcherGrid">
+          <button type="button" class="tpl-switch-btn active" data-template="classic">
+            <i class="fa-solid fa-id-card"></i>
+            <span class="tpl-switch-meta">Classic Lanyard<small>แนวนอน • สายคล้อง</small></span>
+          </button>
+          <button type="button" class="tpl-switch-btn" data-template="acrylic">
+            <i class="fa-solid fa-sparkles"></i>
+            <span class="tpl-switch-meta">Clear Acrylic<small>แนวนอน • ใส + QR</small></span>
+          </button>
+          <button type="button" class="tpl-switch-btn" data-template="pop">
+            <i class="fa-solid fa-gamepad"></i>
+            <span class="tpl-switch-meta">Pop-Game ID<small>แนวตั้ง • สายคล้อง</small></span>
+          </button>
+          <button type="button" class="tpl-switch-btn" data-template="paper">
+            <i class="fa-solid fa-note-sticky"></i>
+            <span class="tpl-switch-meta">Warm Paper<small>แนวตั้ง • การ์ดอาร์ต</small></span>
+          </button>
+        </div>
+      </section>
 
       <!-- Section 1: Basic Info -->
       <section class="editor-section">
@@ -119,6 +143,11 @@
             <button id="clearPhotoBtn" class="clear-photo-btn" type="button" title="ลบรูป">
               <i class="fa-solid fa-trash-can"></i>
             </button>
+          </div>
+          <div class="avatar-preset-row" id="avatarPresetRow">
+            <button type="button" class="avatar-preset-btn" data-avatar="female"><i class="fa-solid fa-face-smile-beam"></i> ผู้หญิง</button>
+            <button type="button" class="avatar-preset-btn" data-avatar="male"><i class="fa-solid fa-face-grin-stars"></i> ผู้ชาย</button>
+            <button type="button" class="avatar-preset-btn" data-avatar="minimal"><i class="fa-solid fa-user"></i> ไอคอน</button>
           </div>
           <div class="form-group" style="margin-top: 8px;">
             <label for="inputPhotoUrl">หรือวางลิงก์รูปภาพ (URL สำหรับแชร์ลิงก์สั้น)</label>
@@ -226,72 +255,8 @@
       <div class="preview-viewport" id="previewViewport">
         <div class="lanyard-scale-box" id="lanyardScaleBox">
           <div class="lanyard-wrapper" id="lanyardWrapper">
-            <div class="lanyard-swing">
-              <!-- Lanyard Strap -->
-              <div class="lanyard-strap" aria-hidden="true">
-                <div class="strap-stitching left"></div>
-                <div class="strap-stitching right"></div>
-                <div class="strap-end-crimp"></div>
-              </div>
-
-              <!-- ID Badge Holder -->
-              <div class="badge-holder" id="badgeHolder">
-                <!-- Die-cut Stickers Overlay Layer -->
-                <div class="card-stickers-layer" id="previewStickersLayer" aria-hidden="true"></div>
-
-                <div class="capsule-connector" aria-hidden="true">
-                  <div class="capsule-ring"></div>
-                  <div class="capsule-body"></div>
-                </div>
-
-                <div class="holder-slots">
-                  <span class="slot slot-left"></span>
-                  <span class="slot slot-center"></span>
-                  <span class="slot slot-right"></span>
-                </div>
-
-                <!-- The ID Card -->
-                <div class="id-card" id="previewCard">
-                  <div class="id-header" id="previewHeader">
-                    <div class="id-logo-wrap">
-                      <span class="id-mascot-icon"><i class="fa-solid fa-id-badge"></i></span>
-                      <span class="id-logo-text" id="previewHeaderTitle">Profile Card</span>
-                    </div>
-                    <div class="id-dept-badge" id="previewDeptBadge">ID-2026</div>
-                  </div>
-
-                  <div class="id-body" id="previewBody">
-                    <!-- Left Column: Photo -->
-                    <div class="id-photo-col" id="previewPhotoCol">
-                      <div class="photo-frame" id="previewPhotoFrame">
-                        <img id="previewPhotoImg" src="" alt="Profile Photo" class="id-avatar-img" style="display:none;">
-                        <div id="previewPhotoPlaceholder" class="photo-placeholder">
-                          <i class="fa-solid fa-user"></i>
-                        </div>
-                      </div>
-                      <button type="button" class="photo-copy-btn" id="previewCopyBtn" title="คัดลอกลิงก์โปรไฟล์">
-                        <i class="fa-regular fa-copy"></i>
-                      </button>
-                    </div>
-
-                    <!-- Right Column: Info -->
-                    <div class="id-info-col">
-                      <div class="id-name-box">
-                        <h1 class="id-name" id="previewName">YOUR NAME</h1>
-                        <div class="id-thai-name" id="previewSubName">@username</div>
-                      </div>
-
-                      <div class="id-role-badge" id="previewRole">CREATOR • PROFILE</div>
-
-                      <div class="dashed-divider"></div>
-
-                      <div class="social-icon-cards" id="previewSocialGrid">
-                        <!-- Dynamic Social Buttons -->
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div class="lanyard-swing" id="lanyardSwing">
+              <!-- Rendered dynamically for all 4 templates by builder.js -->
             </div>
           </div>
         </div>
@@ -305,8 +270,9 @@
     <span id="toastMsg">ดำเนินการเรียบร้อย!</span>
   </div>
 
-  <script src="auth.js?v=20261214b"></script>
-  <script src="builder.js?v=20261214b"></script>
+  <script src="auth.js?v=20261216"></script>
+  <script src="card-renderer.js?v=20261216"></script>
+  <script src="builder.js?v=20261216"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const slot = document.getElementById('editorAuthSlot');

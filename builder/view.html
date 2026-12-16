@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Profile ID Card</title>
+  <title>Profile ID Card — BadgeCard</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,26 +12,18 @@
     href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=Rubik:wght@600;700;800;900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="builder.css?v=20261216">
+  <link rel="stylesheet" href="templates.css?v=20261216">
 
   <style>
-    :root {
-      --font-prompt: 'Prompt', -apple-system, sans-serif;
-      --font-badge: 'Rubik', 'Prompt', sans-serif;
-      --bg-canvas: #f0f1ec;
-      --strap-color: #383042;
-      --strap-border: #1c1722;
-      --holder-bg: #e6502c;
-      --holder-border: #42110a;
-      --holder-inner-border: #752012;
-      --slot-bg: #210603;
-      --card-bg: #ffffff;
-      --card-header: #76638b;
-      --card-header-text: #ffffff;
-      --card-border: #3d3448;
-      --text-dark: #37333d;
-      --text-sub: #7b7584;
-      --dashed-line: #9c92a6;
-      --badge-glow: rgba(0, 0, 0, 0.18);
+    body {
+      background-color: var(--bg-canvas);
+      color: var(--text-dark);
+      height: 100dvh;
+      min-height: 100dvh;
+      overflow: hidden;
+      position: relative;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     [data-theme="dark"] {
@@ -45,37 +37,6 @@
       --text-sub: #9e9cb0;
       --dashed-line: #5a5468;
       --badge-glow: rgba(0, 0, 0, 0.5);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { overflow-x: hidden; width: 100%; }
-
-    body {
-      font-family: var(--font-prompt);
-      background-color: var(--bg-canvas);
-      color: var(--text-dark);
-      height: 100dvh;
-      min-height: 100dvh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      transition: background-color 0.35s ease, color 0.35s ease;
-      perspective: 1200px;
-    }
-
-    .bg-pattern {
-      position: fixed;
-      inset: 0;
-      opacity: 0.12;
-      pointer-events: none;
-      background-image: radial-gradient(var(--text-sub) 1.5px, transparent 1.5px),
-                        radial-gradient(var(--text-sub) 1.5px, transparent 1.5px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
-      z-index: 0;
     }
 
     .floating-theme-btn {
@@ -105,126 +66,6 @@
       overflow: hidden;
     }
 
-    .lanyard-wrapper {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      z-index: 1;
-      width: 550px;
-      min-width: 550px;
-      padding: 0;
-      transform: translate(-50%, -50%) scale(var(--card-scale, 1));
-      transform-origin: center center;
-    }
-
-    .lanyard-swing {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      transform-origin: 50% -40vh;
-      animation: lanyardSwing 3.5s ease-in-out infinite alternate;
-    }
-
-    @keyframes lanyardSwing {
-      0% { transform: rotate(-1deg); }
-      100% { transform: rotate(1deg); }
-    }
-
-    .lanyard-strap {
-      position: absolute;
-      bottom: calc(100% + 14px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 20;
-      width: 56px;
-      height: 120vh;
-      background-color: var(--strap-color);
-      border-left: 3.5px solid var(--strap-border);
-      border-right: 3.5px solid var(--strap-border);
-      display: flex;
-      justify-content: space-between;
-      padding: 0 5px;
-      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,.04) 0, rgba(255,255,255,.04) 2px, transparent 2px, transparent 4px);
-    }
-
-    .strap-stitching { width: 2px; height: 100%; border-left: 2px dashed rgba(255,255,255,.28); }
-    .strap-end-crimp { position: absolute; bottom: -4px; left: -2px; right: -2px; height: 12px; background: linear-gradient(180deg, #e2e8f0, #94a3b8, #64748b); border: 2.5px solid var(--strap-border); border-radius: 3px; }
-
-    .badge-holder {
-      position: relative;
-      z-index: 5;
-      width: 100%;
-      max-width: 550px;
-      background: var(--holder-bg);
-      border: 4.5px solid var(--holder-border);
-      border-radius: 32px;
-      padding: 20px 20px 24px;
-      box-shadow: 0 18px 45px var(--badge-glow), 0 5px 0 var(--holder-inner-border);
-      margin-top: 0;
-      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .capsule-connector { position: absolute; top: -24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; z-index: 1; }
-    .capsule-ring { width: 38px; height: 21px; background: linear-gradient(180deg, #fff, #cbd5e1, #94a3b8); border: 3.5px solid var(--holder-border); border-radius: 12px; }
-    .capsule-body { width: 17px; height: 25px; background: linear-gradient(180deg, #f1f5f9, #cbd5e1, #64748b); border: 3px solid var(--holder-border); border-radius: 8px; margin-top: -6px; }
-
-    .holder-slots { position: relative; z-index: 3; display: flex; justify-content: center; align-items: center; gap: 18px; margin-bottom: 14px; }
-    .slot { height: 9px; background: var(--slot-bg); border-radius: 6px; border: 2px solid var(--holder-border); }
-    .slot-center { width: 62px; height: 11px; }
-    .slot-left, .slot-right { width: 26px; }
-
-    .id-card { background: var(--card-bg); border: 3.5px solid var(--card-border); border-radius: 20px; overflow: hidden; }
-    .id-header { background: var(--card-header); color: var(--card-header-text); padding: 13px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 3.5px solid var(--card-border); }
-    .id-logo-wrap { display: flex; align-items: center; gap: 10px; }
-    .id-mascot-icon { width: 34px; height: 34px; background: #fff; color: var(--card-header); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.15rem; }
-    .id-logo-text { font-family: var(--font-badge); font-size: 1.45rem; font-weight: 800; }
-    .id-dept-badge { background: rgba(255,255,255,.2); border: 1.5px solid rgba(255,255,255,.4); font-family: var(--font-badge); font-size: 0.82rem; font-weight: 700; padding: 4px 10px; border-radius: 6px; }
-
-    .id-body { display: flex; padding: 20px 20px 22px; gap: 20px; min-height: 252px; align-items: stretch; }
-    .id-body.no-photo { flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 22px 24px; min-height: 252px; }
-    .id-body.no-photo .id-photo-col { display: none; }
-    .id-body.no-photo .id-info-col { align-items: center; justify-content: center; gap: 6px; }
-    .id-body.no-photo .id-role-badge { align-self: center; }
-    .id-body.no-photo .social-icon-cards { max-width: 310px; }
-
-    .id-photo-col { display: flex; flex-direction: column; align-items: center; width: 155px; flex-shrink: 0; }
-    .photo-frame { width: 100%; height: 175px; background: #d8e2e4; border: 3.5px solid var(--card-border); border-radius: 14px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-    .id-avatar-img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
-    .photo-copy-btn { margin-top: 10px; width: 38px; height: 34px; background: var(--card-bg); border: 2px solid var(--card-border); border-radius: 10px; color: var(--text-dark); font-size: 1rem; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 2px 2px 0 var(--card-border); }
-
-    .id-info-col { display: flex; flex-direction: column; flex-grow: 1; justify-content: space-between; min-width: 0; width: 100%; padding: 2px 0; }
-    .id-name { font-family: var(--font-badge); font-size: 1.75rem; font-weight: 900; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .id-thai-name { font-size: 0.95rem; font-weight: 600; color: var(--text-sub); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .id-role-badge { display: inline-block; align-self: flex-start; background: #6c577a; color: #fff; font-family: var(--font-badge); font-size: 0.78rem; font-weight: 700; padding: 5px 12px; border-radius: 6px; margin-top: 8px; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .dashed-divider { border-top: 2.5px dashed var(--dashed-line); margin: 14px 0; width: 100%; }
-
-    .social-icon-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: 100%; }
-    .social-icon-cards.is-compact { grid-template-columns: repeat(4, 42px); justify-content: center; gap: 8px; width: 100%; }
-    .social-icon-cards.is-compact .social-card { width: 42px; height: 42px; aspect-ratio: 1 / 1; font-size: 1.15rem; border-radius: 10px; border-width: 2px; box-shadow: 1.5px 2px 0 var(--card-border); }
-    .social-icon-cards.is-ultra-compact { grid-template-columns: repeat(6, 38px); justify-content: center; gap: 6px; width: 100%; }
-    .social-icon-cards.is-ultra-compact .social-card { width: 38px; height: 38px; aspect-ratio: 1 / 1; font-size: 1rem; border-radius: 9px; border-width: 2px; box-shadow: 1.5px 2px 0 var(--card-border); }
-    .card-stickers-layer { position: absolute; inset: 0; pointer-events: none; z-index: 15; }
-    .card-sticker-badge { position: absolute; font-size: 1.85rem; line-height: 1; filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 4px 6px rgba(0,0,0,.28)); user-select: none; }
-    .card-sticker-badge.pos-0 { top: -12px; right: -10px; transform: rotate(12deg); }
-    .card-sticker-badge.pos-1 { bottom: -12px; left: -10px; transform: rotate(-10deg); }
-    .card-sticker-badge.pos-2 { bottom: -12px; right: -10px; transform: rotate(8deg); }
-    .card-sticker-badge.pos-3 { top: -12px; left: -10px; transform: rotate(-12deg); }
-    .id-info-col.has-compact-socials .dashed-divider { margin: 9px 0; }
-    .social-card { aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; border-radius: 14px; border: 2.5px solid var(--card-border); background: var(--card-bg); color: var(--text-dark); font-size: 1.65rem; text-decoration: none; box-shadow: 2px 3px 0 var(--card-border); transition: .18s; }
-    .social-card:hover { transform: translate(-2px, -2px); box-shadow: 4px 5px 0 var(--card-border); color: #fff; }
-    .card-ig:hover { background: linear-gradient(135deg,#f09433,#dc2743,#bc1888); }
-    .card-tiktok:hover { background: #000; }
-    .card-fb:hover { background: #1877f2; }
-    .card-line:hover { background: #06c755; }
-    .card-x:hover { background: #0f1419; }
-    .card-yt:hover { background: #ff0000; }
-    .card-threads:hover { background: #111111; }
-    .card-github:hover { background: #24292f; }
-    .card-mail:hover { background: #ea4335; }
-    .card-web:hover { background: #6366f1; }
-
     .create-own-pill {
       position: fixed;
       bottom: 18px;
@@ -247,71 +88,19 @@
       transition: transform 0.15s ease;
     }
     .create-own-pill:hover { transform: translate(-50%, -2px); }
-
-    .toast { position: fixed; bottom: 24px; background: #06C755; color: #fff; border: 2.5px solid var(--card-border); padding: 8px 18px; border-radius: 20px; font-size: 0.85rem; font-weight: 600; opacity: 0; transform: translateY(20px); pointer-events: none; transition: .25s; z-index: 200; }
-    .toast.show { opacity: 1; transform: translateY(0); }
   </style>
 </head>
 
 <body>
   <div class="bg-pattern"></div>
 
-  <button id="themeToggleBtn" class="floating-theme-btn" title="เปลี่ยนโหมดสี">
+  <button id="themeToggleBtn" class="floating-theme-btn" title="เปลี่ยนโหมดสี" aria-label="เปลี่ยนโหมดสี">
     <i class="fa-solid fa-moon"></i>
   </button>
 
   <div class="lanyard-scale-box" id="lanyardScaleBox">
     <div class="lanyard-wrapper" id="lanyardWrapper">
-      <div class="lanyard-swing">
-        <div class="lanyard-strap" aria-hidden="true">
-          <div class="strap-stitching"></div>
-          <div class="strap-stitching"></div>
-          <div class="strap-end-crimp"></div>
-        </div>
-
-        <main class="badge-holder" id="badgeHolder">
-          <div class="card-stickers-layer" id="viewStickersLayer" aria-hidden="true"></div>
-          <div class="capsule-connector" aria-hidden="true">
-            <div class="capsule-ring"></div>
-            <div class="capsule-body"></div>
-          </div>
-
-          <div class="holder-slots">
-            <span class="slot slot-left"></span>
-            <span class="slot slot-center"></span>
-            <span class="slot slot-right"></span>
-          </div>
-
-          <div class="id-card">
-            <div class="id-header">
-              <div class="id-logo-wrap">
-                <span class="id-mascot-icon"><i class="fa-solid fa-id-badge"></i></span>
-                <span class="id-logo-text" id="viewHeaderTitle">Profile Card</span>
-              </div>
-              <div class="id-dept-badge" id="viewDeptBadge"></div>
-            </div>
-
-            <div class="id-body" id="viewBody">
-              <div class="id-photo-col" id="viewPhotoCol">
-                <div class="photo-frame" id="viewPhotoFrame"></div>
-                <button id="copyProfileBtn" class="photo-copy-btn" title="คัดลอกลิงก์โปรไฟล์">
-                  <i class="fa-regular fa-copy"></i>
-                </button>
-              </div>
-
-              <div class="id-info-col">
-                <div>
-                  <h1 class="id-name" id="viewName">PROFILE</h1>
-                  <div class="id-thai-name" id="viewSubName"></div>
-                </div>
-                <div class="id-role-badge" id="viewRole"></div>
-                <div class="dashed-divider"></div>
-                <div class="social-icon-cards" id="viewSocials"></div>
-              </div>
-            </div>
-          </div>
-        </main>
-      </div>
+      <div class="lanyard-swing" id="lanyardSwing"></div>
     </div>
   </div>
 
@@ -322,20 +111,8 @@
 
   <div id="toast" class="toast">คัดลอกลิงก์เรียบร้อยแล้ว!</div>
 
+  <script src="card-renderer.js?v=20261216"></script>
   <script>
-    const SOCIAL_PLATFORMS = {
-      ig:      { label: 'Instagram', icon: 'fa-brands fa-instagram',  cls: 'card-ig' },
-      tiktok:  { label: 'TikTok',    icon: 'fa-brands fa-tiktok',     cls: 'card-tiktok' },
-      fb:      { label: 'Facebook',  icon: 'fa-brands fa-facebook-f', cls: 'card-fb' },
-      line:    { label: 'LINE',      icon: 'fa-brands fa-line',       cls: 'card-line' },
-      x:       { label: 'X',         icon: 'fa-brands fa-x-twitter',  cls: 'card-x' },
-      yt:      { label: 'YouTube',   icon: 'fa-brands fa-youtube',    cls: 'card-yt' },
-      threads: { label: 'Threads',   icon: 'fa-brands fa-threads',    cls: 'card-threads' },
-      github:  { label: 'GitHub',    icon: 'fa-brands fa-github',     cls: 'card-github' },
-      mail:    { label: 'Email',     icon: 'fa-solid fa-envelope',    cls: 'card-mail' },
-      web:     { label: 'Website',   icon: 'fa-solid fa-globe',       cls: 'card-web' },
-    };
-
     function decodeConfig(hashStr) {
       const m = hashStr.match(/c=([A-Za-z0-9\-_]+)/);
       if (!m) return null;
@@ -354,92 +131,6 @@
       return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
     }
 
-    // Load config from URL hash -> fallback to localStorage draft
-    // Future hook: fetch from Supabase by ?u=username or /username route
-    let cfg = null;
-    try { cfg = decodeConfig(window.location.hash); } catch {}
-    if (!cfg) {
-      try { cfg = JSON.parse(localStorage.getItem('badgecard_builder_draft_v1') || 'null'); } catch {}
-    }
-    cfg = cfg || {
-      name: 'YOUR NAME',
-      subName: '@username',
-      role: 'CREATOR • PROFILE',
-      deptBadge: 'ID-2026',
-      headerTitle: 'Profile Card',
-      showPhoto: false,
-      holderColor: '#e6502c',
-      headerColor: '#76638b',
-      theme: 'light',
-      socials: []
-    };
-
-    document.title = `${cfg.name || 'Profile'} — Profile ID Card`;
-    const root = document.documentElement;
-    root.setAttribute('data-theme', cfg.theme || 'light');
-    if (cfg.holderColor) {
-      root.style.setProperty('--holder-bg', cfg.holderColor);
-      root.style.setProperty('--holder-border', darkenHex(cfg.holderColor, 48));
-      root.style.setProperty('--holder-inner-border', darkenHex(cfg.holderColor, 30));
-    }
-    if (cfg.headerColor) root.style.setProperty('--card-header', cfg.headerColor);
-
-    document.getElementById('viewHeaderTitle').textContent = cfg.headerTitle || 'Profile Card';
-    const deptEl = document.getElementById('viewDeptBadge');
-    deptEl.textContent = cfg.deptBadge || '';
-    deptEl.style.display = cfg.deptBadge ? 'block' : 'none';
-
-    document.getElementById('viewName').textContent = cfg.name || 'PROFILE';
-    const subEl = document.getElementById('viewSubName');
-    subEl.textContent = cfg.subName || '';
-    subEl.style.display = cfg.subName ? 'block' : 'none';
-
-    const roleEl = document.getElementById('viewRole');
-    roleEl.textContent = cfg.role || '';
-    roleEl.style.display = cfg.role ? 'inline-block' : 'none';
-
-    const bodyEl = document.getElementById('viewBody');
-    bodyEl.classList.toggle('no-photo', !cfg.showPhoto);
-    const imgSrc = cfg.photoUrl || cfg.photoData || '';
-    const photoFrame = document.getElementById('viewPhotoFrame');
-    if (cfg.showPhoto && imgSrc) {
-      const img = document.createElement('img');
-      img.src = imgSrc;
-      img.alt = cfg.name || 'Profile';
-      img.className = 'id-avatar-img';
-      photoFrame.appendChild(img);
-    } else if (cfg.showPhoto) {
-      photoFrame.innerHTML = '<i class="fa-solid fa-user" style="font-size:3rem;color:#94a3b8"></i>';
-    }
-
-    const socialGrid = document.getElementById('viewSocials');
-    const socials = (cfg.socials || []).filter((s) => SOCIAL_PLATFORMS[s.platform]).slice(0, 12);
-    const isUltra = socials.length > 8;
-    const isCompact = socials.length > 4 && !isUltra;
-    socialGrid.classList.toggle('is-compact', isCompact);
-    socialGrid.classList.toggle('is-ultra-compact', isUltra);
-    socialGrid.parentElement.classList.toggle('has-compact-socials', socials.length > 4);
-    socials.forEach((s) => {
-      const info = SOCIAL_PLATFORMS[s.platform];
-      const a = document.createElement('a');
-      a.className = `social-card ${info.cls}`;
-      a.href = s.url || '#';
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.title = info.label;
-      a.innerHTML = `<i class="${info.icon}"></i>`;
-      a.addEventListener('click', () => trackEvent('link_click', s.platform));
-      socialGrid.appendChild(a);
-    });
-
-    // Render stickers
-    const stickersLayer = document.getElementById('viewStickersLayer');
-    const stickers = Array.isArray(cfg.stickers) ? cfg.stickers.slice(0, 4) : [];
-    stickersLayer.innerHTML = stickers
-      .map((emoji, idx) => `<span class="card-sticker-badge pos-${idx}">${emoji}</span>`)
-      .join('');
-
-    // Lightweight Traffic Analytics (Local Demo + Supabase hook ready)
     function trackEvent(type, platform) {
       try {
         const key = 'badgecard_demo_analytics_v1';
@@ -453,34 +144,83 @@
         localStorage.setItem(key, JSON.stringify(stats));
       } catch {}
     }
-    trackEvent('page_view');
 
-    // Interactions
+    const R = window.BadgeCardRenderer;
+    let cfg = null;
+    try { cfg = decodeConfig(window.location.hash); } catch {}
+    if (!cfg) {
+      try { cfg = JSON.parse(localStorage.getItem('badgecard_builder_draft_v1') || 'null'); } catch {}
+    }
+    cfg = cfg || {
+      template: 'classic',
+      name: 'YOUR NAME',
+      subName: '@username',
+      role: 'CREATOR • PROFILE',
+      deptBadge: 'ID-2026',
+      headerTitle: 'Profile Card',
+      showPhoto: true,
+      avatarPreset: 'female',
+      holderColor: '#e6502c',
+      headerColor: '#76638b',
+      theme: 'light',
+      socials: []
+    };
+
+    const tpl = cfg.template || 'classic';
+    const dims = R.getTemplateDimensions(tpl);
+    document.title = `${cfg.name || 'Profile'} — BadgeCard`;
+
+    const root = document.documentElement;
+    root.setAttribute('data-theme', cfg.theme || 'light');
+    if (cfg.holderColor) {
+      root.style.setProperty('--holder-bg', cfg.holderColor);
+      root.style.setProperty('--holder-border', darkenHex(cfg.holderColor, 48));
+      root.style.setProperty('--holder-inner-border', darkenHex(cfg.holderColor, 30));
+    }
+    if (cfg.headerColor) root.style.setProperty('--card-header', cfg.headerColor);
+
+    const lanyardWrapper = document.getElementById('lanyardWrapper');
+    const lanyardSwing = document.getElementById('lanyardSwing');
+    lanyardWrapper.className = `lanyard-wrapper tpl-${tpl}`;
+    lanyardSwing.style.animation = dims.hasStrap ? '' : 'none';
+    lanyardSwing.innerHTML = R.renderCardMarkup(cfg, { shareUrl: window.location.href });
+
+    // Track page view + social clicks
+    trackEvent('page_view');
+    lanyardSwing.querySelectorAll('a[data-platform]').forEach((a) => {
+      a.addEventListener('click', () => trackEvent('link_click', a.dataset.platform));
+    });
+
+    // Copy button (on classic template)
+    const copyBtn = document.getElementById('copyProfileBtn');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          const t = document.getElementById('toast');
+          t.classList.add('show');
+          setTimeout(() => t.classList.remove('show'), 2200);
+        });
+      });
+    }
+
+    // Theme toggle
     document.getElementById('themeToggleBtn').addEventListener('click', () => {
       const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
     });
 
-    document.getElementById('copyProfileBtn').addEventListener('click', () => {
-      navigator.clipboard.writeText(window.location.href).then(() => {
-        const t = document.getElementById('toast');
-        t.classList.add('show');
-        setTimeout(() => t.classList.remove('show'), 2200);
-      });
-    });
-
-    // Proportional PC-to-Mobile Scaling (exact X/Y 50% center)
-    const lanyardWrapper = document.getElementById('lanyardWrapper');
+    // Proportional X/Y 50% Centering Scale
     function fitCardScale() {
-      const s = Math.min(1, window.innerWidth / 582, window.innerHeight / 440);
+      const s = Math.min(1, window.innerWidth / dims.width, window.innerHeight / dims.height);
       lanyardWrapper.style.setProperty('--card-scale', Math.max(0.38, s));
     }
     window.addEventListener('resize', fitCardScale);
     window.addEventListener('load', fitCardScale);
     fitCardScale();
 
+    // 3D Mouse Tilt
     const holder = document.getElementById('badgeHolder');
-    if (window.matchMedia('(hover: hover)').matches) {
+    if (holder && window.matchMedia('(hover: hover)').matches) {
       document.addEventListener('mousemove', (e) => {
         const r = holder.getBoundingClientRect();
         const rx = -((e.clientY - (r.top + r.height / 2)) / (window.innerHeight / 2)) * 12;
