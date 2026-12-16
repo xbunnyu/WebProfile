@@ -13,7 +13,9 @@
     href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Rubik:wght@600;700;800;900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="landing.css?v=20261214">
+  <link rel="stylesheet" href="builder.css?v=20261216c">
+  <link rel="stylesheet" href="templates.css?v=20261216c">
+  <link rel="stylesheet" href="landing.css?v=20261216c">
 </head>
 
 <body>
@@ -72,7 +74,7 @@
         <div class="hero-trust-row">
           <span><i class="fa-solid fa-circle-check"></i> ล็อกอินง่ายด้วย Google</span>
           <span><i class="fa-solid fa-circle-check"></i> สัดส่วนเป๊ะทั้ง PC & มือถือ</span>
-          <span><i class="fa-solid fa-circle-check"></i> Export HTML ได้ทันที</span>
+          <span><i class="fa-solid fa-circle-check"></i> รองรับ PNG พื้นหลังใส & ปรับสีทุกจุด</span>
         </div>
       </div>
 
@@ -131,134 +133,101 @@
     </div>
   </header>
 
-  <!-- Templates Section -->
+  <!-- Interactive Auto-Rotating Templates Carousel -->
   <section class="lp-section" id="templates">
     <div class="container">
       <div class="section-head">
-        <span class="section-kicker">Choose a Template</span>
-        <h2>เลือกเทมเพลตที่ใช่ แล้วเริ่มแต่งได้เลย</h2>
-        <p>คลิกเลือกสไตล์ที่ชอบ ระบบจะเปิดหน้า Editor พร้อมตั้งค่าเริ่มต้นให้ทันที</p>
+        <span class="section-kicker">4 Signature Templates</span>
+        <h2>เลือกทรงการ์ดที่ใช่ — หมุนดูแบบเต็มตาได้เลย</h2>
+        <p>แนวนอน 2 แบบ แนวตั้ง 2 แบบ กดเลื่อนดูแต่ละสไตล์แล้วคลิกปรับแต่งได้ทันที</p>
       </div>
 
-      <div class="templates-grid">
-        <!-- Template 1: Classic Lanyard (Horizontal) -->
-        <article class="tpl-card">
-          <div class="tpl-preview" style="background:#fdf2ee;">
-            <div class="tpl-mini-badge" style="background:#e6502c;">
-              <div class="tpl-mini-inner" style="background:#fff;color:#37333d;">
-                <div class="tpl-mini-head" style="background:#76638b;"><span>Profile Card</span><span>ID</span></div>
-                <div class="tpl-mini-body">
-                  <div class="tpl-mini-avatar"></div>
-                  <div class="tpl-mini-lines"><span></span><span></span><div class="tpl-mini-dots"><i></i><i></i><i></i><i></i></div></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="tpl-info">
-            <h3>Classic Lanyard</h3>
-            <p>แนวนอน • บัตรพนักงานสายคล้องคอ ซองกรอบหนา ปุ่มไอคอน 1:1</p>
-            <button type="button" class="tpl-use-btn" data-tpl="classic">ใช้เทมเพลตนี้ →</button>
-          </div>
-        </article>
+      <div class="carousel-tabs" id="carouselTabs">
+        <button type="button" class="carousel-tab-btn active" data-index="0">Classic Lanyard</button>
+        <button type="button" class="carousel-tab-btn" data-index="1">Clear Acrylic</button>
+        <button type="button" class="carousel-tab-btn" data-index="2">Pop-Game ID</button>
+        <button type="button" class="carousel-tab-btn" data-index="3">Warm Paper</button>
+      </div>
 
-        <!-- Template 2: Clear Acrylic Y2K (Horizontal + QR) -->
-        <article class="tpl-card">
-          <div class="tpl-preview" style="background:linear-gradient(135deg,#eef2ff,#fce7f3);">
-            <div class="tpl-mini-badge" style="background:rgba(255,255,255,0.72);backdrop-filter:blur(6px);border-color:#18181b;">
-              <div class="tpl-mini-body" style="padding:6px;gap:8px;">
-                <div class="tpl-mini-avatar" style="width:44px;height:56px;background:#fff;border-radius:8px;"></div>
-                <div class="tpl-mini-lines" style="color:#18181b;">
-                  <span></span><span></span>
-                  <div style="display:flex;justify-content:flex-end;margin-top:6px;">
-                    <div style="width:22px;height:22px;border:2px solid #18181b;border-radius:4px;background:repeating-linear-gradient(45deg,#18181b 0 2px,#fff 2px 4px);"></div>
-                  </div>
-                </div>
-              </div>
-            </div>
+      <div class="carousel-stage" id="carouselStage">
+        <div class="carousel-visual" id="carouselVisual">
+          <div class="carousel-card-mount" id="carouselCardMount">
+            <!-- Live rendered card via card-renderer.js -->
           </div>
-          <div class="tpl-info">
-            <h3>Clear Acrylic + QR</h3>
-            <p>แนวนอน • การ์ดใสโปร่งแสงสไตล์ Y2K พร้อม QR Code สแกนเข้าการ์ดจริง</p>
-            <button type="button" class="tpl-use-btn" data-tpl="acrylic">ใช้เทมเพลตนี้ →</button>
-          </div>
-        </article>
+        </div>
 
-        <!-- Template 3: Pop-Game Vertical Badge -->
-        <article class="tpl-card">
-          <div class="tpl-preview" style="background:#eff6ff;">
-            <div class="tpl-mini-badge" style="max-width:105px;background:#fff;padding:6px;border-radius:12px;">
-              <div style="width:26px;height:5px;background:#18181b;border-radius:4px;margin:0 auto 5px;"></div>
-              <div style="background:#e6502c;border:2px solid #18181b;border-radius:8px;padding:4px;margin-bottom:5px;">
-                <div style="height:44px;background:#1e293b;border-radius:5px;border:1.5px solid #fff;"></div>
-              </div>
-              <div style="height:18px;background:#e6502c;border-radius:5px;border:1.5px solid #18181b;"></div>
-            </div>
-          </div>
-          <div class="tpl-info">
-            <h3>Pop-Game Vertical</h3>
-            <p>แนวตั้ง • บัตรคล้องคอสไตล์เกมป๊อป รูปใหญ่ ปุ่มโซเชียลวงกลม + ป้ายชื่อเข้ม</p>
-            <button type="button" class="tpl-use-btn" data-tpl="pop">ใช้เทมเพลตนี้ →</button>
-          </div>
-        </article>
+        <div class="carousel-copy">
+          <span class="carousel-badge" id="carouselBadge">แนวนอน • สายคล้องคอ</span>
+          <h3 id="carouselTitle">Classic Lanyard</h3>
+          <p id="carouselDesc">บัตรพนักงานสายคล้องคอต้นฉบับ กรอบซองหนา ขยับ 3D ได้จริง พร้อมปุ่มโซเชียลสี่เหลี่ยม 1:1</p>
 
-        <!-- Template 4: Warm Paper Editorial Vertical -->
-        <article class="tpl-card">
-          <div class="tpl-preview" style="background:#7f1d1d;">
-            <div class="tpl-mini-badge" style="max-width:100px;height:124px;background:#f5ebd1;border-color:#5a261c;padding:8px;display:flex;flex-direction:column;justify-content:space-between;">
-              <div style="width:46px;height:52px;margin:4px auto 0;border-radius:8px;background:#234957;border:1.5px solid #5a261c;"></div>
-              <div class="tpl-mini-lines" style="color:#5a261c;">
-                <span></span><span></span><span style="width:80%;height:4px;opacity:0.35;"></span>
-              </div>
+          <ul class="carousel-highlights" id="carouselHighlights">
+            <li><i class="fa-solid fa-check"></i> ปรับสีกรอบ แถบหัว พื้นหลัง และสายคล้องได้ทุกจุด</li>
+            <li><i class="fa-solid fa-check"></i> ใส่ได้สูงสุด 12 ช่องทาง จัดกลุ่ม 1:1 กึ่งกลาง</li>
+          </ul>
+
+          <div class="carousel-controls">
+            <button type="button" class="lp-btn lp-btn-primary" id="carouselUseBtn">
+              <span>ใช้เทมเพลตนี้</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+            <div class="carousel-arrows">
+              <button type="button" class="carousel-arrow-btn" id="carouselPrevBtn" aria-label="ก่อนหน้า">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <button type="button" class="carousel-arrow-btn" id="carouselNextBtn" aria-label="ถัดไป">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
             </div>
           </div>
-          <div class="tpl-info">
-            <h3>Warm Paper Art</h3>
-            <p>แนวตั้ง • การ์ดกระดาษครีมอบอุ่น ตำแหน่งแนวตั้ง + ลิสต์ลิงก์มินิมอล</p>
-            <button type="button" class="tpl-use-btn" data-tpl="paper">ใช้เทมเพลตนี้ →</button>
-          </div>
-        </article>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Bento Features Section -->
+  <!-- Editorial Spotlight: Why BadgeCard? -->
   <section class="lp-section" id="features">
     <div class="container">
-      <div class="section-head">
-        <span class="section-kicker">Why BadgeCard?</span>
-        <h2>ออกแบบมาให้แตกต่างและใช้งานง่ายที่สุด</h2>
-      </div>
-
-      <div class="bento-grid">
-        <div class="bento-card">
-          <div class="bento-icon" style="background:#e6502c;"><i class="fa-solid fa-cube"></i></div>
+      <div class="spotlight-panel">
+        <div class="spotlight-header">
           <div>
-            <h3>การ์ด 3D ขยับตามเมาส์ + ฟิกสัดส่วนเป๊ะ</h3>
-            <p>ย่อขนาดบนมือถือให้คงสัดส่วนเหมือนหน้าจอ PC 100% จัดกลางจอทั้งแกน X/Y ไม่แหว่ง ไม่ตกขอบ</p>
+            <span class="section-kicker">Why BadgeCard?</span>
+            <h2>มากกว่าหน้ารวมลิงก์ — คือตัวตนที่คนอยากกดเล่น</h2>
           </div>
+          <p>ออกแบบให้ทุกโปรไฟล์ดูเหมือนของสะสมจริง ไม่ซ้ำกับลิสต์ปุ่มเรียบๆ ทั่วไป</p>
         </div>
 
-        <div class="bento-card">
-          <div class="bento-icon" style="background:#76638b;"><i class="fa-solid fa-grip"></i></div>
-          <div>
-            <h3>ใส่ได้สูงสุด 12 ลิงก์แบบ 1:1 อัตโนมัติ</h3>
-            <p>รองรับ IG, TikTok, Facebook, LINE, X, YouTube, Threads, GitHub, Email และ Website จัดเรียงสวยงามไม่ดันการ์ดยืด</p>
+        <div class="pillars-grid">
+          <div class="pillar-item">
+            <div class="pillar-num">01</div>
+            <h3>ตัวตนแบบ 3D ที่จับต้องได้</h3>
+            <p>การ์ดเอียงตามการขยับเมาส์พร้อมสายคล้องแกว่งเบาๆ มีให้เลือกครบทั้งบัตรคล้องคอ การ์ดอะคริลิกใส และนามบัตรกระดาษอาร์ต</p>
+            <div class="pillar-tags">
+              <span>3D Physics</span>
+              <span>4 ทรงการ์ด</span>
+            </div>
           </div>
-        </div>
 
-        <div class="bento-card">
-          <div class="bento-icon" style="background:#0284c7;"><i class="fa-brands fa-google"></i></div>
-          <div>
-            <h3>ล็อกอินด้วย Google (Gmail)</h3>
-            <p>เข้าสู่ระบบครั้งเดียวด้วยบัญชี Google เพื่อบันทึกแบบร่างและเชื่อมต่อฐานข้อมูล Supabase สำหรับลิงก์ <code>/username</code></p>
+          <div class="pillar-item">
+            <div class="pillar-num">02</div>
+            <h3>ปรับแต่งได้ละเอียดทุกชิ้นส่วน</h3>
+            <p>เปลี่ยนสีกรอบ แถบหัว พื้นหลัง สายคล้อง และตัวอักษรได้อิสระ รองรับอัปโหลดรูป PNG พื้นหลังใส และติดสติ๊กเกอร์ตกแต่งรอบการ์ด</p>
+            <div class="pillar-tags">
+              <span>PNG พื้นหลังใส</span>
+              <span>ปรับสีทุกจุด</span>
+              <span>สติ๊กเกอร์</span>
+            </div>
           </div>
-        </div>
 
-        <div class="bento-card">
-          <div class="bento-icon" style="background:#16a34a;"><i class="fa-solid fa-chart-line"></i></div>
-          <div>
-            <h3>แชร์ได้ทันที & รองรับระบบเก็บสถิติ Traffic</h3>
-            <p>สร้างลิงก์แชร์หรือ Export เป็นไฟล์ HTML เดี่ยวๆ ได้เลย พร้อมโครงสร้างตารางเก็บยอดวิวและยอดคลิกปุ่มโซเชียล</p>
+          <div class="pillar-item">
+            <div class="pillar-num">03</div>
+            <h3>ลิงก์เดียวจบ สวยเป๊ะทุกหน้าจอ</h3>
+            <p>ฟิกสัดส่วนบนมือถือให้เหมือนบน PC 100% รองรับสูงสุด 12 ลิงก์โซเชียล พร้อมล็อกอิน Google และระบบเก็บสถิติยอดวิว/คลิก</p>
+            <div class="pillar-tags">
+              <span>สัดส่วนเป๊ะ 1:1</span>
+              <span>Google Login</span>
+              <span>Traffic Stats</span>
+            </div>
           </div>
         </div>
       </div>
@@ -288,7 +257,8 @@
     </div>
   </footer>
 
-  <script src="auth.js?v=20261214"></script>
+  <script src="auth.js?v=20261216c"></script>
+  <script src="card-renderer.js?v=20261216c"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       // 1. Auth slot in Navbar
@@ -322,65 +292,147 @@
         });
       }
 
-      // 3. Template Presets (2 Horizontal + 2 Vertical) -> Pre-fill draft & open editor.html
-      const PRESETS = {
-        classic: {
-          template: 'classic',
-          name: 'YOUR NAME', subName: '@username', role: 'CREATOR • PROFILE',
-          deptBadge: 'ID-2026', headerTitle: 'Profile Card', showPhoto: true, avatarPreset: 'male',
-          holderColor: '#e6502c', headerColor: '#76638b', theme: 'light', stickers: [],
-          socials: [
-            { platform: 'ig', url: 'https://instagram.com/username' },
-            { platform: 'tiktok', url: 'https://tiktok.com/@username' },
-            { platform: 'fb', url: 'https://facebook.com/username' },
-            { platform: 'line', url: 'https://line.me/ti/p/example' },
-          ]
-        },
-        acrylic: {
-          template: 'acrylic',
-          name: 'MOCOGE', subName: '@mocoge', role: 'Illustrator',
-          deptBadge: 'Y2K', headerTitle: 'Profile Card', showPhoto: true, avatarPreset: 'female',
-          holderColor: '#e11d48', headerColor: '#1e293b', theme: 'light', stickers: [],
-          socials: [
-            { platform: 'x', url: 'https://x.com/mocoge' },
-            { platform: 'ig', url: 'https://instagram.com/mocoge' },
-            { platform: 'mail', url: 'mailto:hello@example.com' },
-          ]
-        },
-        pop: {
-          template: 'pop',
-          name: 'AGENT 11', subName: '@agent11', role: 'ABSOLUTE • PRO',
-          deptBadge: 'NO.11', headerTitle: 'PROFILE PASS', showPhoto: true, avatarPreset: 'male',
-          holderColor: '#e6502c', headerColor: '#1e293b', theme: 'light', stickers: [],
-          socials: [
-            { platform: 'ig', url: 'https://instagram.com/agent11' },
-            { platform: 'tiktok', url: 'https://tiktok.com/@agent11' },
-            { platform: 'fb', url: 'https://facebook.com/agent11' },
-            { platform: 'line', url: 'https://line.me/ti/p/example' },
-          ]
-        },
-        paper: {
-          template: 'paper',
-          name: 'KARITA', subName: '@karitaro', role: 'ILLUSTRATOR',
-          deptBadge: 'ART', headerTitle: 'Profile Card', showPhoto: true, avatarPreset: 'female',
-          holderColor: '#8b2e20', headerColor: '#5a261c', theme: 'light', stickers: [],
-          socials: [
-            { platform: 'mail', url: 'mailto:karita@gmail.com' },
-            { platform: 'ig', url: 'https://instagram.com/karitaro' },
-            { platform: 'x', url: 'https://x.com/karitaro' },
-          ]
-        }
-      };
-
-      document.querySelectorAll('.tpl-use-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const preset = PRESETS[btn.dataset.tpl];
-          if (preset) {
-            localStorage.setItem('badgecard_builder_draft_v1', JSON.stringify(preset));
+      // 3. Rotating Live 4-Template Carousel
+      const SLIDES = [
+        {
+          key: 'classic',
+          badge: 'แนวนอน • สายคล้องคอ',
+          title: 'Classic Lanyard',
+          desc: 'บัตรพนักงานสายคล้องคอต้นฉบับ กรอบซองหนา ขยับ 3D ได้จริง พร้อมปุ่มโซเชียลสี่เหลี่ยม 1:1',
+          highlights: [
+            'ปรับสีกรอบ แถบหัว พื้นหลัง และสายคล้องได้ทุกจุด',
+            'ใส่ได้สูงสุด 12 ช่องทาง จัดกลุ่ม 1:1 กึ่งกลาง'
+          ],
+          vertical: false,
+          preset: {
+            template: 'classic',
+            name: 'YOUR NAME', subName: '@username', role: 'CREATOR • PROFILE',
+            deptBadge: 'ID-2026', headerTitle: 'Profile Card', showPhoto: true, avatarPreset: 'male',
+            holderColor: '#e6502c', headerColor: '#76638b', theme: 'light', stickers: ['✨'],
+            socials: [
+              { platform: 'ig', url: 'https://instagram.com/username' },
+              { platform: 'tiktok', url: 'https://tiktok.com/@username' },
+              { platform: 'fb', url: 'https://facebook.com/username' },
+              { platform: 'line', url: 'https://line.me/ti/p/example' },
+            ]
           }
-          window.location.href = 'editor.html';
-        });
+        },
+        {
+          key: 'acrylic',
+          badge: 'แนวนอน • การ์ดอะคริลิกใส',
+          title: 'Clear Acrylic Y2K',
+          desc: 'การ์ดใสโปร่งแสงสไตล์ Glassmorphism ตกแต่งประกายดาว ✦ เรียบเท่ทันสมัย จัดวางสมดุลกลางการ์ด',
+          highlights: [
+            'พื้นหลังกระจกฝ้าโปร่งแสง ปรับโทนสีและตัวอักษรได้',
+            'โชว์รูปแนวตั้งสวยชัด รองรับรูป PNG พื้นหลังใส'
+          ],
+          vertical: false,
+          preset: {
+            template: 'acrylic',
+            name: 'MOCOGE', subName: '@mocoge', role: 'Illustrator',
+            deptBadge: 'Y2K', headerTitle: 'Profile Card', showPhoto: true, avatarPreset: 'female',
+            holderColor: '#e11d48', headerColor: '#1e293b', theme: 'light', stickers: [],
+            socials: [
+              { platform: 'x', url: 'https://x.com/mocoge' },
+              { platform: 'ig', url: 'https://instagram.com/mocoge' },
+              { platform: 'mail', url: 'mailto:hello@example.com' },
+            ]
+          }
+        },
+        {
+          key: 'pop',
+          badge: 'แนวตั้ง • สายคล้องคอสไตล์เกม',
+          title: 'Pop-Game Vertical',
+          desc: 'บัตรคล้องคอแนวตั้งสไตล์เกมสตรีทป๊อป กรอบรูปจัตุรัสใหญ่ หัวใจ 3 ดวง ปุ่มโซเชียลวงกลมและป้ายชื่อเข้ม',
+          highlights: [
+            'สีกรอบซองเปลี่ยนกรอบนอก สีแถบหัวเปลี่ยนกรอบรูป & แถบล่าง',
+            'ทรงแนวตั้งเต็มตา เหมาะกับการแชร์บนมือถือ'
+          ],
+          vertical: true,
+          preset: {
+            template: 'pop',
+            name: 'AGENT 11', subName: '@agent11', role: 'ABSOLUTE • PRO',
+            deptBadge: 'NO.11', headerTitle: 'PROFILE CARD', showPhoto: true, avatarPreset: 'male',
+            holderColor: '#ffffff', headerColor: '#e6502c', theme: 'light', stickers: [],
+            socials: [
+              { platform: 'ig', url: 'https://instagram.com/agent11' },
+              { platform: 'tiktok', url: 'https://tiktok.com/@agent11' },
+              { platform: 'fb', url: 'https://facebook.com/agent11' },
+              { platform: 'line', url: 'https://line.me/ti/p/example' },
+            ]
+          }
+        },
+        {
+          key: 'paper',
+          badge: 'แนวตั้ง • นามบัตรกระดาษอาร์ต',
+          title: 'Warm Paper Art',
+          desc: 'นามบัตรกระดาษครีมอบอุ่นสไตล์นักวาดและสายมินิมอล มีแถบอาชีพแนวตั้งพร้อมลิสต์ช่องทางติดต่อคลิกได้',
+          highlights: [
+            'รองรับรูปไดคัท PNG พื้นหลังใส หรือเลือกตัวละครต้นแบบ',
+            'ลิสต์ลิงก์แบบข้อความอ่านง่าย สะอาดตา'
+          ],
+          vertical: true,
+          preset: {
+            template: 'paper',
+            name: 'KARITA', subName: '@karitaro', role: 'ILLUSTRATOR',
+            deptBadge: 'ART', headerTitle: 'Profile Card', showPhoto: true, avatarPreset: 'female',
+            holderColor: '#8b2e20', headerColor: '#5a261c', theme: 'light', stickers: [],
+            socials: [
+              { platform: 'mail', url: 'mailto:karita@gmail.com' },
+              { platform: 'ig', url: 'https://instagram.com/karitaro' },
+              { platform: 'x', url: 'https://x.com/karitaro' },
+            ]
+          }
+        }
+      ];
+
+      let activeSlide = 0;
+      const mount = document.getElementById('carouselCardMount');
+      const visual = document.getElementById('carouselVisual');
+      const badgeEl = document.getElementById('carouselBadge');
+      const titleEl = document.getElementById('carouselTitle');
+      const descEl = document.getElementById('carouselDesc');
+      const hlEl = document.getElementById('carouselHighlights');
+      const tabs = document.querySelectorAll('.carousel-tab-btn');
+
+      function renderSlide(idx) {
+        activeSlide = (idx + SLIDES.length) % SLIDES.length;
+        const slide = SLIDES[activeSlide];
+        tabs.forEach((b, i) => b.classList.toggle('active', i === activeSlide));
+
+        mount.classList.add('is-switching');
+        setTimeout(() => {
+          visual.style.setProperty('--holder-bg', slide.preset.holderColor);
+          visual.style.setProperty('--card-header', slide.preset.headerColor);
+          mount.innerHTML = `<div class="carousel-card-inner ${slide.vertical ? 'is-vertical' : ''}">${window.BadgeCardRenderer.renderCardMarkup(slide.preset)}</div>`;
+          badgeEl.textContent = slide.badge;
+          titleEl.textContent = slide.title;
+          descEl.textContent = slide.desc;
+          hlEl.innerHTML = slide.highlights.map((t) => `<li><i class="fa-solid fa-check"></i> ${t}</li>`).join('');
+          mount.classList.remove('is-switching');
+        }, 160);
+      }
+
+      tabs.forEach((b) => b.addEventListener('click', () => renderSlide(Number(b.dataset.index))));
+      document.getElementById('carouselPrevBtn').addEventListener('click', () => renderSlide(activeSlide - 1));
+      document.getElementById('carouselNextBtn').addEventListener('click', () => renderSlide(activeSlide + 1));
+
+      document.getElementById('carouselUseBtn').addEventListener('click', () => {
+        const slide = SLIDES[activeSlide];
+        localStorage.setItem('badgecard_builder_draft_v1', JSON.stringify(slide.preset));
+        window.location.href = 'editor.html';
       });
+
+      // Auto-rotate every 5s (pause on hover)
+      let timer = setInterval(() => renderSlide(activeSlide + 1), 5000);
+      const stage = document.getElementById('carouselStage');
+      stage.addEventListener('mouseenter', () => clearInterval(timer));
+      stage.addEventListener('mouseleave', () => {
+        clearInterval(timer);
+        timer = setInterval(() => renderSlide(activeSlide + 1), 5000);
+      });
+
+      renderSlide(0);
     });
   </script>
 </body>

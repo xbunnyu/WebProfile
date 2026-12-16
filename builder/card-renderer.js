@@ -139,7 +139,7 @@ window.BadgeCardRenderer = (function () {
               <span class="pop-slot"></span>
             </div>
             <div class="pop-status-strip">
-              <div class="pop-title-pill" style="font-family:var(--font-badge);font-size:0.78rem;font-weight:900;letter-spacing:0.05em;background:var(--holder-bg);color:#fff;padding:3px 10px;border-radius:8px;border:2px solid #1c1917;">${escapeHtml(cfg.headerTitle || 'PROFILE CARD')}</div>
+              <div class="pop-title-pill" style="font-family:var(--font-badge);font-size:0.78rem;font-weight:900;letter-spacing:0.05em;background:#1c1917;color:#fff;padding:4px 11px;border-radius:8px;border:2px solid #1c1917;">${escapeHtml(cfg.headerTitle || 'PROFILE CARD')}</div>
               <div class="pop-hearts"><i class="fa-solid fa-heart"></i><i class="fa-solid fa-heart"></i><i class="fa-solid fa-heart"></i></div>
             </div>
             <div class="pop-frame-wrap">
@@ -232,16 +232,8 @@ window.BadgeCardRenderer = (function () {
               <div class="acrylic-links">
                 ${linkRows || '<div class="acrylic-link-item"><i class="fa-solid fa-link"></i><span>@username</span></div>'}
               </div>
-            </div>
-
-            <div>
               <div class="acrylic-divider"><span></span></div>
-              <div class="acrylic-bottom-row">
-                <div class="acrylic-sig">${escapeHtml(cfg.subName || '@username')}</div>
-                <div class="acrylic-qr-box" title="สแกนเปิดนามบัตรนี้">
-                  <img src="${qrImgUrl}" alt="Profile QR Code" loading="lazy">
-                </div>
-              </div>
+              <div class="acrylic-sig">${escapeHtml(cfg.subName || '@username')}</div>
             </div>
           </div>
         </main>
