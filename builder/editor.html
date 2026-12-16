@@ -17,8 +17,8 @@
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-  <link rel="stylesheet" href="builder.css?v=20261216">
-  <link rel="stylesheet" href="templates.css?v=20261216">
+  <link rel="stylesheet" href="builder.css?v=20261216b">
+  <link rel="stylesheet" href="templates.css?v=20261216b">
 </head>
 
 <body>
@@ -156,12 +156,17 @@
         </div>
       </section>
 
-      <!-- Section 3: Theme & Colors -->
+      <!-- Section 3: Full Color Customization (ปรับสีได้ทุกจุด) -->
       <section class="editor-section">
-        <h2 class="section-title"><i class="fa-solid fa-palette"></i> สีกรอบและหัวบัตร</h2>
+        <div class="section-header-row">
+          <h2 class="section-title"><i class="fa-solid fa-palette"></i> ปรับสีทุกจุด</h2>
+          <button type="button" id="resetColorsBtn" class="mini-reset-btn" title="รีเซ็ตสีเริ่มต้น" style="width:auto;padding:0 8px;font-size:0.72rem;font-weight:600;">
+            รีเซ็ตสี
+          </button>
+        </div>
 
         <div class="color-picker-block">
-          <label>สีกรอบซองบัตร (Holder)</label>
+          <label>สีกรอบ / สีหลัก (Frame & Accent)</label>
           <div class="swatch-row" id="holderSwatches">
             <button type="button" class="swatch active" data-color="#e6502c" style="background:#e6502c" title="ส้มแดง"></button>
             <button type="button" class="swatch" data-color="#76638b" style="background:#76638b" title="ม่วงพาสเทล"></button>
@@ -169,20 +174,39 @@
             <button type="button" class="swatch" data-color="#16a34a" style="background:#16a34a" title="เขียวสดใส"></button>
             <button type="button" class="swatch" data-color="#e11d48" style="background:#e11d48" title="ชมพูแดง"></button>
             <button type="button" class="swatch" data-color="#27272a" style="background:#27272a" title="ดำคลาสสิก"></button>
-            <input type="color" id="inputHolderColor" value="#e6502c" class="custom-color-input" title="เลือกสีเอง">
+            <input type="color" id="inputHolderColor" value="#e6502c" class="custom-color-input" title="เลือกสีกรอบเอง">
           </div>
         </div>
 
         <div class="color-picker-block" style="margin-top: 12px;">
-          <label>สีแถบหัวบัตร (Header)</label>
+          <label>สีแถบด้านบน (Header)</label>
           <div class="swatch-row" id="headerSwatches">
             <button type="button" class="swatch active" data-color="#76638b" style="background:#76638b" title="ม่วง"></button>
             <button type="button" class="swatch" data-color="#1e293b" style="background:#1e293b" title="กรมท่า"></button>
             <button type="button" class="swatch" data-color="#0f766e" style="background:#0f766e" title="เขียวเทอร์ควอยซ์"></button>
             <button type="button" class="swatch" data-color="#be123c" style="background:#be123c" title="แดงไวน์"></button>
             <button type="button" class="swatch" data-color="#d97706" style="background:#d97706" title="ส้มทอง"></button>
-            <input type="color" id="inputHeaderColor" value="#76638b" class="custom-color-input" title="เลือกสีเอง">
+            <input type="color" id="inputHeaderColor" value="#76638b" class="custom-color-input" title="เลือกสีแถบด้านบนเอง">
           </div>
+        </div>
+
+        <div class="granular-color-grid">
+          <label class="color-tile">
+            <span>พื้นหลังการ์ด</span>
+            <input type="color" id="inputCardBgColor" value="#ffffff" class="custom-color-input">
+          </label>
+          <label class="color-tile">
+            <span>พื้นหลังเว็บ</span>
+            <input type="color" id="inputCanvasBgColor" value="#f0f1ec" class="custom-color-input">
+          </label>
+          <label class="color-tile">
+            <span>สีสายคล้อง</span>
+            <input type="color" id="inputStrapColor" value="#383042" class="custom-color-input">
+          </label>
+          <label class="color-tile">
+            <span>สีตัวอักษร</span>
+            <input type="color" id="inputTextColor" value="#37333d" class="custom-color-input">
+          </label>
         </div>
       </section>
 
@@ -270,9 +294,9 @@
     <span id="toastMsg">ดำเนินการเรียบร้อย!</span>
   </div>
 
-  <script src="auth.js?v=20261216"></script>
-  <script src="card-renderer.js?v=20261216"></script>
-  <script src="builder.js?v=20261216"></script>
+  <script src="auth.js?v=20261216b"></script>
+  <script src="card-renderer.js?v=20261216b"></script>
+  <script src="builder.js?v=20261216b"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const slot = document.getElementById('editorAuthSlot');

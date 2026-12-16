@@ -12,8 +12,8 @@
     href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700;800&family=Rubik:wght@600;700;800;900&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="stylesheet" href="builder.css?v=20261216">
-  <link rel="stylesheet" href="templates.css?v=20261216">
+  <link rel="stylesheet" href="builder.css?v=20261216b">
+  <link rel="stylesheet" href="templates.css?v=20261216b">
 
   <style>
     body {
@@ -111,7 +111,7 @@
 
   <div id="toast" class="toast">คัดลอกลิงก์เรียบร้อยแล้ว!</div>
 
-  <script src="card-renderer.js?v=20261216"></script>
+  <script src="card-renderer.js?v=20261216b"></script>
   <script>
     function decodeConfig(hashStr) {
       const m = hashStr.match(/c=([A-Za-z0-9\-_]+)/);
@@ -178,6 +178,14 @@
       root.style.setProperty('--holder-inner-border', darkenHex(cfg.holderColor, 30));
     }
     if (cfg.headerColor) root.style.setProperty('--card-header', cfg.headerColor);
+    if (cfg.cardBgColor) {
+      root.style.setProperty('--card-bg', cfg.cardBgColor);
+      root.style.setProperty('--paper-bg', cfg.cardBgColor);
+      root.style.setProperty('--acrylic-bg', `${cfg.cardBgColor}cc`);
+    }
+    if (cfg.canvasBgColor) root.style.setProperty('--bg-canvas', cfg.canvasBgColor);
+    if (cfg.strapColor) root.style.setProperty('--strap-color', cfg.strapColor);
+    if (cfg.textColor) root.style.setProperty('--text-dark', cfg.textColor);
 
     const lanyardWrapper = document.getElementById('lanyardWrapper');
     const lanyardSwing = document.getElementById('lanyardSwing');

@@ -137,11 +137,10 @@ window.BadgeCardRenderer = (function () {
           <div class="pop-badge-inner">
             <div class="pop-top-bar">
               <span class="pop-slot"></span>
-              <div class="pop-brand-corner">${escapeHtml(cfg.headerTitle || 'PROFILE CARD')}<br>${escapeHtml(cfg.deptBadge || 'ID-2026')}</div>
             </div>
             <div class="pop-status-strip">
+              <div class="pop-title-pill" style="font-family:var(--font-badge);font-size:0.78rem;font-weight:900;letter-spacing:0.05em;background:var(--holder-bg);color:#fff;padding:3px 10px;border-radius:8px;border:2px solid #1c1917;">${escapeHtml(cfg.headerTitle || 'PROFILE CARD')}</div>
               <div class="pop-hearts"><i class="fa-solid fa-heart"></i><i class="fa-solid fa-heart"></i><i class="fa-solid fa-heart"></i></div>
-              <div class="pop-circles"><span>●</span><span>♥</span><span>×</span></div>
             </div>
             <div class="pop-frame-wrap">
               <div class="pop-photo-box">${avatarContent}</div>
@@ -223,11 +222,6 @@ window.BadgeCardRenderer = (function () {
           <div class="acrylic-photo-col">
             <div class="acrylic-photo-frame">
               ${avatarContent}
-              <div class="acrylic-bubbles">
-                <span>HELLO</span>
-                <span>LOVE</span>
-                <span>♡</span>
-              </div>
             </div>
           </div>
 

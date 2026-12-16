@@ -20,6 +20,10 @@ const DEFAULT_STATE = {
   avatarPreset: 'female', // 'female' | 'male' | 'minimal'
   holderColor: '#e6502c',
   headerColor: '#76638b',
+  cardBgColor: '',
+  canvasBgColor: '',
+  strapColor: '',
+  textColor: '',
   theme: 'light',
   stickers: [],
   socials: [
@@ -85,6 +89,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const clearPhotoBtn = document.getElementById('clearPhotoBtn');
   const inputHolderColor = document.getElementById('inputHolderColor');
   const inputHeaderColor = document.getElementById('inputHeaderColor');
+  const inputCardBgColor = document.getElementById('inputCardBgColor');
+  const inputCanvasBgColor = document.getElementById('inputCanvasBgColor');
+  const inputStrapColor = document.getElementById('inputStrapColor');
+  const inputTextColor = document.getElementById('inputTextColor');
+  const resetColorsBtn = document.getElementById('resetColorsBtn');
   const holderSwatches = document.getElementById('holderSwatches');
   const headerSwatches = document.getElementById('headerSwatches');
   const socialLinksList = document.getElementById('socialLinksList');
@@ -129,6 +138,10 @@ document.addEventListener('DOMContentLoaded', () => {
       avatarPreset: state.avatarPreset || 'female',
       holderColor: state.holderColor,
       headerColor: state.headerColor,
+      cardBgColor: state.cardBgColor || '',
+      canvasBgColor: state.canvasBgColor || '',
+      strapColor: state.strapColor || '',
+      textColor: state.textColor || '',
       theme: state.theme,
       stickers: Array.isArray(state.stickers) ? state.stickers.slice(0, 4) : [],
       socials: state.socials.filter((s) => s.url).slice(0, 12),
@@ -274,6 +287,15 @@ document.addEventListener('DOMContentLoaded', () => {
     previewStage.style.setProperty('--holder-inner-border', darkenHex(state.holderColor, 30));
     previewStage.style.setProperty('--card-header', state.headerColor);
 
+    // Optional granular custom colors (override light/dark defaults when set)
+    const setOpt = (prop, val) => val ? previewStage.style.setProperty(prop, val) : previewStage.style.removeProperty(prop);
+    setOpt('--card-bg', state.cardBgColor);
+    setOpt('--paper-bg', state.cardBgColor);
+    setOpt('--acrylic-bg', state.cardBgColor ? `${state.cardBgColor}cc` : '');
+    setOpt('--bg-canvas', state.canvasBgColor);
+    setOpt('--strap-color', state.strapColor);
+    setOpt('--text-dark', state.textColor);
+
     const themeIcon = previewThemeBtn.querySelector('i');
     if (state.theme === 'dark') {
       themeIcon.className = 'fa-solid fa-sun';
@@ -302,6 +324,10 @@ document.addEventListener('DOMContentLoaded', () => {
     inputPhotoUrl.value = state.photoUrl || '';
     inputHolderColor.value = state.holderColor;
     inputHeaderColor.value = state.headerColor;
+    if (inputCardBgColor) inputCardBgColor.value = state.cardBgColor || (state.theme === 'dark' ? '#272834' : '#ffffff');
+    if (inputCanvasBgColor) inputCanvasBgColor.value = state.canvasBgColor || (state.theme === 'dark' ? '#181922' : '#f0f1ec');
+    if (inputStrapColor) inputStrapColor.value = state.strapColor || '#383042';
+    if (inputTextColor) inputTextColor.value = state.textColor || (state.theme === 'dark' ? '#f0f0f5' : '#37333d');
     photoControlsWrap.style.display = state.showPhoto ? 'block' : 'none';
     updateTemplateButtons();
     updateAvatarPresetButtons();
@@ -362,10 +388,11 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPreview();
   });
 
-  // Image file upload with automatic canvas resize
+  // Image file upload (preserves PNG/WebP transparency, compresses JPG)
   inputPhotoFile.addEventListener('change', (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
+    const isAlpha = file.type === 'image/png' || file.type === 'image/webp' || /\.png$/i.test(file.name);
     const reader = new FileReader();
     reader.onload = (ev) => {
       const img = new Image();
@@ -380,14 +407,18 @@ document.addEventListener('DOMContentLoaded', () => {
         const canvas = document.createElement('canvas');
         canvas.width = width;
         canvas.height = height;
-        canvas.getContext('2d').drawImage(img, 0, 0, width, height);
-        state.photoData = canvas.toDataURL('image/jpeg', 0.82);
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, width, height);
+        ctx.drawImage(img, 0, 0, width, height);
+        state.photoData = isAlpha
+          ? canvas.toDataURL('image/png')
+          : canvas.toDataURL('image/jpeg', 0.84);
         state.photoUrl = '';
         inputPhotoUrl.value = '';
         saveDraft();
         updateAvatarPresetButtons();
         renderPreview();
-        showToast('อัปโหลดรูปภาพเรียบร้อย!');
+        showToast(isAlpha ? 'อัปโหลดรูป PNG พื้นหลังใสเรียบร้อย!' : 'อัปโหลดรูปภาพเรียบร้อย!');
       };
       img.src = ev.target.result;
     };
@@ -447,6 +478,33 @@ document.addEventListener('DOMContentLoaded', () => {
     saveDraft();
     renderPreview();
   });
+
+  const bindColor = (el, key) => {
+    if (!el) return;
+    el.addEventListener('input', () => {
+      state[key] = el.value;
+      saveDraft();
+      renderPreview();
+    });
+  };
+  bindColor(inputCardBgColor, 'cardBgColor');
+  bindColor(inputCanvasBgColor, 'canvasBgColor');
+  bindColor(inputStrapColor, 'strapColor');
+  bindColor(inputTextColor, 'textColor');
+
+  if (resetColorsBtn) {
+    resetColorsBtn.addEventListener('click', () => {
+      state.holderColor = '#e6502c';
+      state.headerColor = '#76638b';
+      state.cardBgColor = '';
+      state.canvasBgColor = '';
+      state.strapColor = '';
+      state.textColor = '';
+      saveDraft();
+      syncInputsFromState();
+      showToast('รีเซ็ตสีทั้งหมดกลับเป็นค่าเริ่มต้นแล้ว');
+    });
+  }
 
   addSocialBtn.addEventListener('click', () => {
     if (state.socials.length >= 12) {
