@@ -120,7 +120,7 @@ window.BadgeCardRenderer = (function () {
         const info = SOCIAL_PLATFORMS[s.platform];
         return `<a href="${escapeHtml(s.url || '#')}" target="_blank" rel="noopener noreferrer" class="pop-social-circle" data-platform="${s.platform}" title="${info.label}"><i class="${info.icon}"></i></a>`;
       }).join('');
-      const avatarContent = getAvatarHtml(cfg, AVATAR_SVGS.male);
+      const avatarContent = getAvatarHtml(cfg, AVATAR_SVGS.minimal);
 
       return `
         <div class="lanyard-strap" aria-hidden="true">
@@ -168,7 +168,7 @@ window.BadgeCardRenderer = (function () {
     // ---------------------------------------------------------
     if (tpl === 'paper') {
       const hasUploaded = !!(cfg.photoData || cfg.photoUrl);
-      const avatarContent = getAvatarHtml(cfg, AVATAR_SVGS.female);
+      const avatarContent = getAvatarHtml(cfg, AVATAR_SVGS.minimal);
       const linkRows = validSocials.slice(0, 5).map((s) => {
         const info = SOCIAL_PLATFORMS[s.platform];
         const handle = extractDisplayHandle(s.url, info.label);
@@ -201,7 +201,7 @@ window.BadgeCardRenderer = (function () {
     // 3. CLEAR ACRYLIC Y2K GLASS HORIZONTAL CARD (Ref #3)
     // ---------------------------------------------------------
     if (tpl === 'acrylic') {
-      const avatarContent = getAvatarHtml(cfg, AVATAR_SVGS.female);
+      const avatarContent = getAvatarHtml(cfg, AVATAR_SVGS.minimal);
       const linkRows = validSocials.slice(0, 4).map((s) => {
         const info = SOCIAL_PLATFORMS[s.platform];
         const handle = extractDisplayHandle(s.url, info.label);

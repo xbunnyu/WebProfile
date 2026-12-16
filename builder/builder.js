@@ -17,7 +17,7 @@ const DEFAULT_STATE = {
   showPhoto: true,
   photoData: '',
   photoUrl: '',
-  avatarPreset: 'female', // 'female' | 'male' | 'minimal'
+  avatarPreset: 'minimal', // 'minimal' | 'female' | 'male'
   holderColor: '#e6502c',
   headerColor: '#76638b',
   cardBgColor: '',
