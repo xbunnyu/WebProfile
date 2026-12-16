@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="stylesheet" href="builder.css?v=20261216c">
   <link rel="stylesheet" href="templates.css?v=20261216c">
-  <link rel="stylesheet" href="landing.css?v=20261216c">
+  <link rel="stylesheet" href="landing.css?v=20261216d">
 </head>
 
 <body>
@@ -133,20 +133,13 @@
     </div>
   </header>
 
-  <!-- Interactive Auto-Rotating Templates Carousel -->
+  <!-- Interactive Auto-Rotating Templates Carousel (Frameless + Bottom Dots, 3s) -->
   <section class="lp-section" id="templates">
     <div class="container">
       <div class="section-head">
         <span class="section-kicker">4 Signature Templates</span>
         <h2>เลือกทรงการ์ดที่ใช่ — หมุนดูแบบเต็มตาได้เลย</h2>
-        <p>แนวนอน 2 แบบ แนวตั้ง 2 แบบ กดเลื่อนดูแต่ละสไตล์แล้วคลิกปรับแต่งได้ทันที</p>
-      </div>
-
-      <div class="carousel-tabs" id="carouselTabs">
-        <button type="button" class="carousel-tab-btn active" data-index="0">Classic Lanyard</button>
-        <button type="button" class="carousel-tab-btn" data-index="1">Clear Acrylic</button>
-        <button type="button" class="carousel-tab-btn" data-index="2">Pop-Game ID</button>
-        <button type="button" class="carousel-tab-btn" data-index="3">Warm Paper</button>
+        <p>แนวนอน 2 แบบ แนวตั้ง 2 แบบ สลับโชว์อัตโนมัติทุก 3 วินาที หรือกดเลื่อนดูเองด้านล่าง</p>
       </div>
 
       <div class="carousel-stage" id="carouselStage">
@@ -171,16 +164,24 @@
               <span>ใช้เทมเพลตนี้</span>
               <i class="fa-solid fa-arrow-right"></i>
             </button>
-            <div class="carousel-arrows">
-              <button type="button" class="carousel-arrow-btn" id="carouselPrevBtn" aria-label="ก่อนหน้า">
-                <i class="fa-solid fa-chevron-left"></i>
-              </button>
-              <button type="button" class="carousel-arrow-btn" id="carouselNextBtn" aria-label="ถัดไป">
-                <i class="fa-solid fa-chevron-right"></i>
-              </button>
-            </div>
           </div>
         </div>
+      </div>
+
+      <!-- Bottom Dots & Manual Slide Controls -->
+      <div class="carousel-bottom-nav">
+        <button type="button" class="carousel-arrow-btn" id="carouselPrevBtn" aria-label="ก่อนหน้า">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="carousel-dots" id="carouselDots">
+          <button type="button" class="carousel-dot-btn active" data-index="0" aria-label="Classic Lanyard"></button>
+          <button type="button" class="carousel-dot-btn" data-index="1" aria-label="Clear Acrylic"></button>
+          <button type="button" class="carousel-dot-btn" data-index="2" aria-label="Pop-Game ID"></button>
+          <button type="button" class="carousel-dot-btn" data-index="3" aria-label="Warm Paper"></button>
+        </div>
+        <button type="button" class="carousel-arrow-btn" id="carouselNextBtn" aria-label="ถัดไป">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
       </div>
     </div>
   </section>
@@ -192,29 +193,29 @@
         <div class="spotlight-header">
           <div>
             <span class="section-kicker">Why BadgeCard?</span>
-            <h2>มากกว่าหน้ารวมลิงก์ — คือตัวตนที่คนอยากกดเล่น</h2>
+            <h2>มากกว่าหน้ารวมลิงก์ — คือนามบัตรออนไลน์ในสไตล์ของคุณ</h2>
           </div>
-          <p>ออกแบบให้ทุกโปรไฟล์ดูเหมือนของสะสมจริง ไม่ซ้ำกับลิสต์ปุ่มเรียบๆ ทั่วไป</p>
+          <p>เปลี่ยนหน้าโปรไฟล์ธรรมดาให้มีเอกลักษณ์ จดจำง่าย และพร้อมแชร์ในลิงก์เดียว</p>
         </div>
 
         <div class="pillars-grid">
           <div class="pillar-item">
             <div class="pillar-num">01</div>
-            <h3>ตัวตนแบบ 3D ที่จับต้องได้</h3>
-            <p>การ์ดเอียงตามการขยับเมาส์พร้อมสายคล้องแกว่งเบาๆ มีให้เลือกครบทั้งบัตรคล้องคอ การ์ดอะคริลิกใส และนามบัตรกระดาษอาร์ต</p>
+            <h3>ดีไซน์บัตรโปรไฟล์ที่มีเอกลักษณ์</h3>
+            <p>เลือกสไตล์ให้ตรงกับตัวตนได้ทั้งบัตรคล้องคอแนวนอน–แนวตั้ง การ์ดอะคริลิกใส และนามบัตรกระดาษอาร์ต ไม่ซ้ำกับลิสต์ปุ่มแบบเดิมๆ</p>
             <div class="pillar-tags">
-              <span>3D Physics</span>
-              <span>4 ทรงการ์ด</span>
+              <span>4 สไตล์การ์ด</span>
+              <span>แนวนอน & แนวตั้ง</span>
             </div>
           </div>
 
           <div class="pillar-item">
             <div class="pillar-num">02</div>
-            <h3>ปรับแต่งได้ละเอียดทุกชิ้นส่วน</h3>
+            <h3>ปรับสีและตกแต่งได้ตามสไตล์</h3>
             <p>เปลี่ยนสีกรอบ แถบหัว พื้นหลัง สายคล้อง และตัวอักษรได้อิสระ รองรับอัปโหลดรูป PNG พื้นหลังใส และติดสติ๊กเกอร์ตกแต่งรอบการ์ด</p>
             <div class="pillar-tags">
               <span>PNG พื้นหลังใส</span>
-              <span>ปรับสีทุกจุด</span>
+              <span>ปรับสีอิสระ</span>
               <span>สติ๊กเกอร์</span>
             </div>
           </div>
@@ -393,12 +394,12 @@
       const titleEl = document.getElementById('carouselTitle');
       const descEl = document.getElementById('carouselDesc');
       const hlEl = document.getElementById('carouselHighlights');
-      const tabs = document.querySelectorAll('.carousel-tab-btn');
+      const dots = document.querySelectorAll('.carousel-dot-btn');
 
       function renderSlide(idx) {
         activeSlide = (idx + SLIDES.length) % SLIDES.length;
         const slide = SLIDES[activeSlide];
-        tabs.forEach((b, i) => b.classList.toggle('active', i === activeSlide));
+        dots.forEach((b, i) => b.classList.toggle('active', i === activeSlide));
 
         mount.classList.add('is-switching');
         setTimeout(() => {
@@ -410,12 +411,28 @@
           descEl.textContent = slide.desc;
           hlEl.innerHTML = slide.highlights.map((t) => `<li><i class="fa-solid fa-check"></i> ${t}</li>`).join('');
           mount.classList.remove('is-switching');
-        }, 160);
+        }, 140);
       }
 
-      tabs.forEach((b) => b.addEventListener('click', () => renderSlide(Number(b.dataset.index))));
-      document.getElementById('carouselPrevBtn').addEventListener('click', () => renderSlide(activeSlide - 1));
-      document.getElementById('carouselNextBtn').addEventListener('click', () => renderSlide(activeSlide + 1));
+      // Auto-rotate every 3 seconds (resets on manual click, pauses on hover)
+      let timer;
+      function startAutoPlay() {
+        clearInterval(timer);
+        timer = setInterval(() => renderSlide(activeSlide + 1), 3000);
+      }
+
+      dots.forEach((b) => b.addEventListener('click', () => {
+        renderSlide(Number(b.dataset.index));
+        startAutoPlay();
+      }));
+      document.getElementById('carouselPrevBtn').addEventListener('click', () => {
+        renderSlide(activeSlide - 1);
+        startAutoPlay();
+      });
+      document.getElementById('carouselNextBtn').addEventListener('click', () => {
+        renderSlide(activeSlide + 1);
+        startAutoPlay();
+      });
 
       document.getElementById('carouselUseBtn').addEventListener('click', () => {
         const slide = SLIDES[activeSlide];
@@ -423,16 +440,12 @@
         window.location.href = 'editor.html';
       });
 
-      // Auto-rotate every 5s (pause on hover)
-      let timer = setInterval(() => renderSlide(activeSlide + 1), 5000);
       const stage = document.getElementById('carouselStage');
       stage.addEventListener('mouseenter', () => clearInterval(timer));
-      stage.addEventListener('mouseleave', () => {
-        clearInterval(timer);
-        timer = setInterval(() => renderSlide(activeSlide + 1), 5000);
-      });
+      stage.addEventListener('mouseleave', startAutoPlay);
 
       renderSlide(0);
+      startAutoPlay();
     });
   </script>
 </body>
