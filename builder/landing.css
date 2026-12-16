@@ -613,13 +613,15 @@ body {
 
 .carousel-visual {
   position: relative;
-  background: transparent;
-  border-right: none;
+  background: linear-gradient(145deg, #fffdf9 0%, #edeae2 100%);
+  border: 3px solid var(--ink);
+  border-radius: 28px;
+  box-shadow: 8px 8px 0 var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  min-height: 430px;
+  height: 440px;
 }
 
 .carousel-card-mount {
@@ -629,8 +631,7 @@ body {
   justify-content: center;
   width: 100%;
   height: 100%;
-  transform-origin: center center;
-  transition: opacity 0.28s ease, transform 0.28s ease;
+  transition: opacity 0.24s ease, transform 0.24s ease;
 }
 
 .carousel-card-mount.is-switching {
@@ -639,12 +640,21 @@ body {
 }
 
 .carousel-card-inner {
-  transform: scale(0.68);
+  position: relative;
+  width: 550px;
+  min-width: 550px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: scale(0.74);
   transform-origin: center center;
   pointer-events: none;
 }
 
 .carousel-card-inner.is-vertical {
+  width: 340px;
+  min-width: 340px;
   transform: scale(0.72);
 }
 
@@ -917,9 +927,7 @@ body {
   }
 
   .carousel-visual {
-    border-right: none;
-    border-bottom: none;
-    min-height: 360px;
+    height: 360px;
   }
 
   .pillars-grid {
@@ -945,7 +953,7 @@ body {
   }
 
   .carousel-card-inner {
-    transform: scale(0.54);
+    transform: scale(0.56);
   }
 
   .carousel-card-inner.is-vertical {
